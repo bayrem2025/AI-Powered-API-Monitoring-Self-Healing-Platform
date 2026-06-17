@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-06-11T09:48:23.198355+00:00",
+  "total_requests": 10971,
+  "total_failures": 1669,
+  "avg_response_time_ms": 373.43,
+  "min_response_time_ms": 1.37,
+  "max_response_time_ms": 4800.64,
+  "requests_per_second": 61.5,
+  "endpoints": {
+    "('/health (warmup)', 'GET')": {
+      "requests": 100,
+      "failures": 15,
+      "avg_ms": 2397.01,
+      "p95_ms": 4400
+    },
+    "('/users', 'GET')": {
+      "requests": 3008,
+      "failures": 430,
+      "avg_ms": 357.93,
+      "p95_ms": 2400
+    },
+    "('/products', 'GET')": {
+      "requests": 2977,
+      "failures": 456,
+      "avg_ms": 348.87,
+      "p95_ms": 2300
+    },
+    "('/checkout', 'POST')": {
+      "requests": 1995,
+      "failures": 331,
+      "avg_ms": 353.68,
+      "p95_ms": 2400
+    },
+    "('/users/{id}', 'GET')": {
+      "requests": 1942,
+      "failures": 296,
+      "avg_ms": 352.02,
+      "p95_ms": 2400
+    },
+    "('/health', 'GET')": {
+      "requests": 949,
+      "failures": 141,
+      "avg_ms": 371.7,
+      "p95_ms": 2400
+    }
+  }
+}
