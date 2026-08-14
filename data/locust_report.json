@@ -1,47 +1,47 @@
 {
-  "generated_at": "2026-06-11T09:48:23.198355+00:00",
-  "total_requests": 10971,
-  "total_failures": 1669,
-  "avg_response_time_ms": 373.43,
-  "min_response_time_ms": 1.37,
-  "max_response_time_ms": 4800.64,
-  "requests_per_second": 61.5,
+  "generated_at": "2026-08-14T11:46:20.219287+00:00",
+  "total_requests": 141,
+  "total_failures": 3,
+  "avg_response_time_ms": 43149.11,
+  "min_response_time_ms": 41.92,
+  "max_response_time_ms": 62086.02,
+  "requests_per_second": 0.0,
   "endpoints": {
     "('/health (warmup)', 'GET')": {
       "requests": 100,
-      "failures": 15,
-      "avg_ms": 2397.01,
-      "p95_ms": 4400
-    },
-    "('/users', 'GET')": {
-      "requests": 3008,
-      "failures": 430,
-      "avg_ms": 357.93,
-      "p95_ms": 2400
+      "failures": 0,
+      "avg_ms": 48848.67,
+      "p95_ms": 62000
     },
     "('/products', 'GET')": {
-      "requests": 2977,
-      "failures": 456,
-      "avg_ms": 348.87,
-      "p95_ms": 2300
-    },
-    "('/checkout', 'POST')": {
-      "requests": 1995,
-      "failures": 331,
-      "avg_ms": 353.68,
-      "p95_ms": 2400
+      "requests": 14,
+      "failures": 0,
+      "avg_ms": 38382.48,
+      "p95_ms": 60000
     },
     "('/users/{id}', 'GET')": {
-      "requests": 1942,
-      "failures": 296,
-      "avg_ms": 352.02,
-      "p95_ms": 2400
+      "requests": 5,
+      "failures": 0,
+      "avg_ms": 24091.69,
+      "p95_ms": 60000
     },
     "('/health', 'GET')": {
-      "requests": 949,
-      "failures": 141,
-      "avg_ms": 371.7,
-      "p95_ms": 2400
+      "requests": 5,
+      "failures": 0,
+      "avg_ms": 11962.19,
+      "p95_ms": 60000
+    },
+    "('/users', 'GET')": {
+      "requests": 13,
+      "failures": 0,
+      "avg_ms": 18509.31,
+      "p95_ms": 60000
+    },
+    "('/checkout', 'POST')": {
+      "requests": 4,
+      "failures": 3,
+      "avg_ms": 60228.02,
+      "p95_ms": 61000
     }
   }
 }

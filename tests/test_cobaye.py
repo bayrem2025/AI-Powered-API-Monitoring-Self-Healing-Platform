@@ -59,15 +59,25 @@ def test_user_detail_invalid_id():
 
 def test_checkout_valid_payload():
     """POST /checkout avec un payload valide doit retourner 200 et un order_id."""
-    payload = {"user_id": 1, "product_id": 1, "quantity": 2}
+    products_res = client.get("/products")
+    assert products_res.status_code == 200
+    products = products_res.json()
+    product_with_stock = next((p for p in products if p.get("stock", 0) > 0), None)
+    if product_with_stock:
+        prod_id = product_with_stock["id"]
+    else:
+        prod_id = 1
+
+    payload = {"user_id": 1, "product_id": prod_id, "quantity": 1}
     response = client.post("/checkout", json=payload)
     assert response.status_code == 200
     data = response.json()
     assert "order_id" in data
     assert data["user_id"] == 1
-    assert data["product_id"] == 1
-    assert data["quantity"] == 2
+    assert data["product_id"] == prod_id
+    assert data["quantity"] == 1
     assert data["total_price"] > 0
+
 
 
 def test_checkout_missing_fields():
@@ -90,3 +100,14 @@ def test_openapi_schema_accessible():
     assert "/products" in schema["paths"]
     assert "/checkout" in schema["paths"]
     assert "/orders" in schema["paths"]
+    # Note: les WebSocket routes ne sont pas exposées dans OpenAPI.
+
+
+def test_websocket_metrics_stream():
+    """WS /ws/metrics doit renvoyer un message JSON de métriques en temps réel."""
+    with client.websocket_connect("/ws/metrics") as websocket:
+        data = websocket.receive_json()
+        assert isinstance(data, dict)
+        assert "summary" in data
+        assert "gql_summary" in data
+        assert "updated_at" in data

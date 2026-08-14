@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internal Management Platform — REST, GraphQL & Self-Healing</title>
+  <link rel="stylesheet" href="/internal/ui/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">AI</div>
+      <div>
+        <div class="brand-title">Internal App Console</div>
+        <div class="brand-subtitle">FastAPI REST • Strawberry GraphQL • Self-Healing</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="dashboard">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+        Dashboard & Télémétrie
+      </button>
+      <button class="tab-btn" data-tab="rest">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        REST API Explorer
+      </button>
+      <button class="tab-btn" data-tab="graphql">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        GraphQL Studio
+      </button>
+      <button class="tab-btn" data-tab="control">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 16v-2m8-8h-2M6 12H4m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414M16.95 16.95l1.414 1.414M7.05 7.05L5.636 5.636"/></svg>
+        Contrôle & Chaos
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+    <!-- Tab 1: Dashboard & Telemetry -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-header">
+            <span class="stat-label">Statut Plateforme</span>
+            <span class="badge badge-emerald" id="stat-status">OK</span>
+          </div>
+          <div class="stat-value" id="stat-uptime">0s</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Temps d'activité</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="stat-label">Charge CPU</span>
+            <span class="badge badge-cyan">SYSTÈME</span>
+          </div>
+          <div class="stat-value" id="stat-cpu">0%</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Utilisation microprocesseur</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="stat-label">Mémoire RAM</span>
+            <span class="badge badge-cyan">SYSTÈME</span>
+          </div>
+          <div class="stat-value" id="stat-memory">0%</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Mémoire système allouée</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="stat-label">Incidents Actifs</span>
+            <span class="badge badge-rose" id="stat-incidents">0</span>
+          </div>
+          <div class="stat-value" id="stat-healing">0</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Actions de Self-Healing exécutées</div>
+        </div>
+      </div>
+
+      <!-- Live Incidents Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            Flux d'Incidents & Self-Healing en Direct
+          </h2>
+          <button class="btn btn-secondary" onclick="refreshMonitoringDashboard()">Actualiser</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Titre Incident</th>
+                <th>Endpoint</th>
+                <th>Sévérité</th>
+                <th>Statut</th>
+                <th>Latence</th>
+                <th>Auto-Heal</th>
+                <th>🤖 IA Advisor</th>
+              </tr>
+            </thead>
+            <tbody id="incidents-tbody">
+              <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Chargement des données...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: REST API Explorer -->
+    <section id="tab-rest" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 1.25rem;">
+            Console d'Exécution REST FastAPI
+          </h2>
+
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary" onclick="loadRestTemplate('system_status')">GET Status</button>
+            <button class="btn btn-secondary" onclick="loadRestTemplate('list_incidents')">GET Incidents</button>
+            <button class="btn btn-secondary" onclick="loadRestTemplate('create_incident')">POST Incident</button>
+            <button class="btn btn-secondary" onclick="loadRestTemplate('heal_incident')">POST Heal</button>
+            <button class="btn btn-secondary" onclick="loadRestTemplate('chaos_control')">POST Chaos</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Méthode & Endpoint REST</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <select id="rest-method" class="form-select" style="width: 120px;">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+              <input type="text" id="rest-endpoint" class="form-input" value="/internal/api/v1/system/status" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Corps JSON de la Requête (Body)</label>
+            <textarea id="rest-body" class="form-textarea" placeholder="{}"></textarea>
+          </div>
+
+          <button class="btn" onclick="executeRestRequest()">Exécuter la requête REST</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Réponse de l'API REST</h2>
+            <span id="rest-status-badge" class="badge badge-cyan">PRÊT</span>
+          </div>
+          <pre id="rest-response">// La réponse JSON de l'API s'affichera ici...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: GraphQL Studio -->
+    <section id="tab-graphql" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 1.25rem;">
+            Studio GraphQL Strawberry
+          </h2>
+
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary" onclick="loadGraphQLTemplate('system_health')">Query Health</button>
+            <button class="btn btn-secondary" onclick="loadGraphQLTemplate('incidents_list')">Query Incidents</button>
+            <button class="btn btn-secondary" onclick="loadGraphQLTemplate('trigger_healing')">Mutation Heal</button>
+            <button class="btn btn-secondary" onclick="loadGraphQLTemplate('toggle_chaos')">Mutation Chaos</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Requête / Mutation GraphQL</label>
+            <textarea id="gql-query" class="form-textarea" style="min-height: 180px;">query GetSystemHealth {
+  systemHealth {
+    status
+    uptimeSeconds
+    cpuLoadPercent
+    memoryUsagePercent
+    chaosEnabled
+    activeIncidentsCount
+    totalHealingActions
+    timestamp
+  }
+}</textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Variables (JSON)</label>
+            <textarea id="gql-variables" class="form-textarea" style="min-height: 70px;">{}</textarea>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn" onclick="executeGraphQLQuery()">Exécuter la requête GraphQL</button>
+            <a href="/internal/graphql" target="_blank" class="btn btn-secondary">Ouvrir GraphiQL Studio ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Réponse GraphQL</h2>
+            <span id="gql-status-badge" class="badge badge-cyan">PRÊT</span>
+          </div>
+          <pre id="gql-response">// Le retour GraphQL JSON s'affichera ici...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Control & Chaos Management -->
+    <section id="tab-control" class="tab-content">
+      <div class="grid-2">
+        <!-- Chaos Controller -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Panneau Chaos Engineering</h2>
+            <span id="chaos-status-badge" class="badge badge-rose">CHAOS ACTIF</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem;">
+            Activez ou désactivez les injections de pannes (latence et erreurs HTTP) sur l'ensemble de la plateforme.
+          </p>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: rgba(0, 0, 0, 0.2); border-radius: 8px; margin-bottom: 1.5rem;">
+            <div>
+              <div style="font-weight: 600;">Mode Chaos Global</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Injection aléatoire de latences et d'erreurs HTTP 500/504</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chaos-toggle-checkbox" onchange="toggleChaosMode(this.checked)" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div style="font-size: 0.825rem; color: var(--text-muted);">
+            Probabilités de chaos actuelles : <strong>20% Latence</strong> (0.5s à 3s), <strong>10% HTTP 500</strong>, <strong>5% HTTP 504</strong>.
+          </div>
+        </div>
+
+        <!-- Manual Incident Trigger -->
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 1.25rem;">Injecter un Signal d'Alerte Manuel</h2>
+          
+          <div class="form-group">
+            <label class="form-label">Titre de l'incident</label>
+            <input type="text" id="new-inc-title" class="form-input" value="Spike de latence anormal détecté" />
+          </div>
+
+          <div class="grid-2" style="gap: 0.75rem; margin-bottom: 0;">
+            <div class="form-group">
+              <label class="form-label">Endpoint</label>
+              <input type="text" id="new-inc-endpoint" class="form-input" value="/checkout" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sévérité</label>
+              <select id="new-inc-severity" class="form-select">
+                <option value="LOW">LOW</option>
+                <option value="MEDIUM" selected>MEDIUM</option>
+                <option value="HIGH">HIGH</option>
+                <option value="CRITICAL">CRITICAL</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Latence mesurée (ms)</label>
+            <input type="number" id="new-inc-latency" class="form-input" value="1850" />
+          </div>
+
+          <button class="btn btn-danger" onclick="createNewIncidentManual()">Créer l'Incident & Alerte</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================== LLM Advisor Modal ====================== -->
+  <div id="llm-modal-overlay" class="llm-modal-overlay" onclick="closeLLMModal(event)">
+    <div class="llm-modal" role="dialog" aria-modal="true" aria-labelledby="llm-modal-title">
+      <!-- Modal Header -->
+      <div class="llm-modal-header">
+        <div class="llm-modal-title-group">
+          <div class="llm-modal-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <div>
+            <h2 id="llm-modal-title" class="llm-modal-heading">Analyse IA de l'Incident</h2>
+            <p id="llm-modal-subtitle" class="llm-modal-subtitle">Incident #— — Chargement...</p>
+          </div>
+        </div>
+        <button class="llm-modal-close" onclick="closeLLMModal()" aria-label="Fermer">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div id="llm-modal-loading" class="llm-loading">
+        <div class="llm-spinner"></div>
+        <p>Consultation du modèle IA en cours…</p>
+      </div>
+
+      <!-- Content (hidden during loading) -->
+      <div id="llm-modal-content" style="display:none;">
+
+        <!-- Provider Badge -->
+        <div style="display:flex; justify-content:flex-end; margin-bottom:0.75rem;">
+          <span id="llm-provider-badge" class="badge badge-cyan" style="font-size:0.7rem;">Tokensmix API</span>
+        </div>
+
+        <!-- Root Cause Analysis -->
+        <div class="llm-section">
+          <div class="llm-section-header">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Analyse de la Cause Racine
+          </div>
+          <p id="llm-root-cause" class="llm-section-body"></p>
+        </div>
+
+        <!-- Suggested Code Fix -->
+        <div class="llm-section">
+          <div class="llm-section-header">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            Correction de Code Suggérée
+          </div>
+          <pre id="llm-code-fix" class="llm-code-block"></pre>
+        </div>
+
+        <!-- Strategy Badge + Action Steps -->
+        <div class="llm-section">
+          <div class="llm-section-header">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            Étapes de Résolution
+            <span id="llm-strategy-badge" class="badge badge-amber" style="margin-left:auto; font-size:0.65rem;"></span>
+          </div>
+          <ol id="llm-action-steps" class="llm-action-list"></ol>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="llm-modal-footer">
+          <button class="btn btn-secondary" onclick="closeLLMModal()">Fermer</button>
+          <button class="btn" onclick="exportLLMReport()">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Exporter le Rapport
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ============================================================== -->
+
+  <script src="/internal/ui/js/app.js"></script>
+  <script src="/internal/ui/js/rest_client.js"></script>
+  <script src="/internal/ui/js/graphql_studio.js"></script>
+  <script src="/internal/ui/js/monitoring.js"></script>
+</body>
+</html>

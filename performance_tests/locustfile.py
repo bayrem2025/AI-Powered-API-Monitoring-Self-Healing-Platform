@@ -29,15 +29,25 @@ def _open_csv():
     writer = csv.writer(f)
     if not file_exists:
         # Écrit l'en-tête si le fichier est vide
-        writer.writerow(["timestamp", "endpoint", "response_time_ms", "status_code", "success"])
+        writer.writerow([
+            "timestamp",
+            "request_type",
+            "name",
+            "endpoint",
+            "response_time_ms",
+            "status_code",
+            "success",
+        ])
     return f, writer
 
 
-def _record(endpoint: str, response_time_ms: float, status_code: int, success: bool):
+def _record(request_type: str, name: str, endpoint: str, response_time_ms: float, status_code: int, success: bool):
     """
     Enregistre une ligne de métrique dans le CSV.
 
     Args:
+        request_type: Méthode HTTP utilisée.
+        name: Nom logique de la requête Locust.
         endpoint: Chemin de la route appelée.
         response_time_ms: Temps de réponse en millisecondes.
         status_code: Code HTTP retourné.
@@ -47,6 +57,8 @@ def _record(endpoint: str, response_time_ms: float, status_code: int, success: b
     if _csv_writer:
         _csv_writer.writerow([
             datetime.now(tz=timezone.utc).isoformat(),
+            request_type,
+            name,
             endpoint,
             round(response_time_ms, 2),
             status_code,
@@ -129,20 +141,20 @@ class APIUser(HttpUser):
     @task(3)
     def browse_products(self):
         """Consulte le catalogue des produits (tâche fréquente)."""
-        with self.client.get("/products", catch_response=True) as resp:
+        with self.client.get("/products", catch_response=True, name="/products") as resp:
             success = resp.status_code == 200
             if not success:
                 resp.failure(f"Status inattendu : {resp.status_code}")
-            _record("/products", resp.elapsed.total_seconds() * 1000, resp.status_code, success)
+            _record("GET", "/products", "/products", resp.elapsed.total_seconds() * 1000, resp.status_code, success)
 
     @task(3)
     def list_users(self):
         """Consulte la liste des utilisateurs (tâche fréquente)."""
-        with self.client.get("/users", catch_response=True) as resp:
+        with self.client.get("/users", catch_response=True, name="/users") as resp:
             success = resp.status_code == 200
             if not success:
                 resp.failure(f"Status inattendu : {resp.status_code}")
-            _record("/users", resp.elapsed.total_seconds() * 1000, resp.status_code, success)
+            _record("GET", "/users", "/users", resp.elapsed.total_seconds() * 1000, resp.status_code, success)
 
     @task(2)
     def get_user(self):
@@ -153,7 +165,7 @@ class APIUser(HttpUser):
             success = resp.status_code == 200
             if not success:
                 resp.failure(f"Status inattendu : {resp.status_code}")
-            _record("/users/{id}", resp.elapsed.total_seconds() * 1000, resp.status_code, success)
+            _record("GET", "/users/{id}", endpoint, resp.elapsed.total_seconds() * 1000, resp.status_code, success)
 
     @task(2)
     def do_checkout(self):
@@ -163,17 +175,17 @@ class APIUser(HttpUser):
             "product_id": random.randint(1, 10),
             "quantity": random.randint(1, 5),
         }
-        with self.client.post("/checkout", json=payload, catch_response=True) as resp:
+        with self.client.post("/checkout", json=payload, catch_response=True, name="/checkout") as resp:
             success = resp.status_code == 200
             if not success:
                 resp.failure(f"Checkout échoué : {resp.status_code}")
-            _record("/checkout", resp.elapsed.total_seconds() * 1000, resp.status_code, success)
+            _record("POST", "/checkout", "/checkout", resp.elapsed.total_seconds() * 1000, resp.status_code, success)
 
     @task(1)
     def health_check(self):
         """Vérifie le heartbeat de l'API (tâche peu fréquente)."""
-        with self.client.get("/health", catch_response=True) as resp:
+        with self.client.get("/health", catch_response=True, name="/health") as resp:
             success = resp.status_code == 200
             if not success:
                 resp.failure(f"Health check échoué : {resp.status_code}")
-            _record("/health", resp.elapsed.total_seconds() * 1000, resp.status_code, success)
+            _record("GET", "/health", "/health", resp.elapsed.total_seconds() * 1000, resp.status_code, success)

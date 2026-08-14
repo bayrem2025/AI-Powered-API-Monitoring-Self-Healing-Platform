@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dashboard — Monitoring Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--surface:#1e293b;--surface2:#334155;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--green:#4ade80;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;min-height:100vh}
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:100}
+nav .brand{font-weight:700;font-size:1.1rem;color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:.4rem .75rem;border-radius:6px;transition:all .2s}
+nav a:hover{color:var(--text);background:var(--surface2)}
+nav a.active{color:var(--accent);background:rgba(56,189,248,.1);font-weight:600}
+.ws-badge{margin-left:auto;font-size:.75rem;padding:.25rem .6rem;border-radius:20px;background:rgba(74,222,128,.1);color:var(--green)}
+.ws-badge.disconnected{background:rgba(248,113,113,.1);color:var(--red)}
+main{max-width:1400px;margin:0 auto;padding:1.5rem}
+h2{font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem}
+.grid{display:grid;gap:1rem}
+.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.chart-grid{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.kpi-label{font-size:.8rem;color:var(--muted);margin-bottom:.4rem}
+.kpi-value{font-size:1.8rem;font-weight:700;color:var(--text)}
+.kpi-value.loading{color:var(--muted);font-size:1rem;font-weight:400}
+section{margin-bottom:1.5rem}
+.alert-panel{max-height:320px;overflow-y:auto}
+.alert-item{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem;border-radius:8px;margin-bottom:.5rem;font-size:.875rem}
+.alert-item.anomaly{background:rgba(248,113,113,.1);border-left:3px solid var(--red)}
+.alert-item.latency{background:rgba(251,191,36,.1);border-left:3px solid var(--yellow)}
+.alert-item.error{background:rgba(251,146,60,.1);border-left:3px solid var(--orange)}
+.alert-icon{font-size:1.1rem;flex-shrink:0}
+.alert-body strong{display:block;font-weight:600}
+.alert-body span{color:var(--muted);font-size:.8rem}
+.no-alerts{text-align:center;color:var(--muted);padding:2rem;font-size:.9rem}
+.last-updated{font-size:.75rem;color:var(--muted);text-align:right;margin-bottom:.75rem}
+canvas{max-height:260px}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th{color:var(--muted);font-weight:600;text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--border)}
+td{padding:.5rem .75rem;border-bottom:1px solid rgba(51,65,85,.5)}
+tr:last-child td{border-bottom:none}
+@media(max-width:768px){.chart-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">⚡ API Monitor</span>
+  <a href="/dashboard" class="active">Général</a>
+  <a href="/dashboard/rest">REST</a>
+  <a href="/dashboard/graphql">GraphQL</a>
+  <span class="ws-badge" id="ws-status">🟢 Live</span>
+</nav>
+<main>
+  <div class="last-updated">Dernière mise à jour : <span id="last-updated">—</span></div>
+
+  <!-- KPI Cards -->
+  <section>
+    <h2>Vue d'ensemble</h2>
+    <div class="grid kpi-grid">
+      <div class="card"><div class="kpi-label">Total requêtes</div><div class="kpi-value loading" id="kpi-total">…</div></div>
+      <div class="card"><div class="kpi-label">Échecs</div><div class="kpi-value loading" id="kpi-failures">…</div></div>
+      <div class="card"><div class="kpi-label">Taux de succès</div><div class="kpi-value loading" id="kpi-success">…</div></div>
+      <div class="card"><div class="kpi-label">Taux d'erreur</div><div class="kpi-value loading" id="kpi-error">…</div></div>
+      <div class="card"><div class="kpi-label">Latence moy.</div><div class="kpi-value loading" id="kpi-avg">…</div></div>
+      <div class="card"><div class="kpi-label">Médiane</div><div class="kpi-value loading" id="kpi-median">…</div></div>
+      <div class="card"><div class="kpi-label">P95</div><div class="kpi-value loading" id="kpi-p95">…</div></div>
+      <div class="card"><div class="kpi-label">P99</div><div class="kpi-value loading" id="kpi-p99">…</div></div>
+    </div>
+  </section>
+
+  <!-- Charts -->
+  <section>
+    <div class="grid chart-grid">
+      <div class="card">
+        <h2>Latence dans le temps</h2>
+        <canvas id="chart-latency" aria-label="Graphique de latence dans le temps"></canvas>
+      </div>
+      <div class="card">
+        <h2>Distribution des statuts HTTP</h2>
+        <canvas id="chart-status" aria-label="Distribution des codes de statut HTTP"></canvas>
+      </div>
+      <div class="card">
+        <h2>Trafic par endpoint</h2>
+        <canvas id="chart-endpoints" aria-label="Nombre de requêtes par endpoint"></canvas>
+      </div>
+      <div class="card">
+        <h2>Alertes ML — panneau</h2>
+        <div class="alert-panel" id="alert-panel">
+          <div class="no-alerts">Aucune alerte active</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const MAX_PTS = 60;
+const ALERT_LIMIT = 20;
+let alerts = [];
+
+// ── Charts init ──────────────────────────────────────────────────────
+const latencyChart = new Chart(document.getElementById('chart-latency'), {
+  type: 'line',
+  data: { labels: [], datasets: [
+    { label: 'Moy (ms)', data: [], borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,.1)', tension: .4, pointRadius: 2, fill: true },
+    { label: 'P95 (ms)', data: [], borderColor: '#fbbf24', backgroundColor: 'rgba(251,191,36,.05)', tension: .4, pointRadius: 2, borderDash: [4,4] }
+  ]},
+  options: { responsive: true, plugins: { legend: { labels: { color: '#94a3b8', boxWidth: 12 } } }, scales: {
+    x: { ticks: { color: '#64748b', maxTicksLimit: 8 }, grid: { color: '#1e293b' } },
+    y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+  }}
+});
+
+const statusChart = new Chart(document.getElementById('chart-status'), {
+  type: 'doughnut',
+  data: { labels: [], datasets: [{ data: [], backgroundColor: ['#4ade80','#fbbf24','#f87171','#fb923c','#a78bfa'] }] },
+  options: { responsive: true, plugins: { legend: { position: 'right', labels: { color: '#94a3b8', boxWidth: 12 } } } }
+});
+
+const endpointChart = new Chart(document.getElementById('chart-endpoints'), {
+  type: 'bar',
+  data: { labels: [], datasets: [{ label: 'Requêtes', data: [], backgroundColor: '#38bdf8' }] },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: {
+    x: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } },
+    y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+  }}
+});
+
+// ── Helpers ──────────────────────────────────────────────────────────
+function slide(chart, label, ...vals) {
+  if (chart.data.labels.length >= MAX_PTS) {
+    chart.data.labels.shift();
+    chart.data.datasets.forEach(d => d.data.shift());
+  }
+  chart.data.labels.push(label);
+  chart.data.datasets.forEach((d, i) => d.data.push(vals[i] ?? 0));
+  chart.update('none');
+}
+
+function setKpi(id, val, loading = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = val;
+  el.classList.toggle('loading', loading);
+}
+
+function pushAlert(alert) {
+  alerts.unshift(alert);
+  if (alerts.length > ALERT_LIMIT) alerts.pop();
+  renderAlerts();
+}
+
+function renderAlerts() {
+  const panel = document.getElementById('alert-panel');
+  if (alerts.length === 0) { panel.innerHTML = '<div class="no-alerts">Aucune alerte active</div>'; return; }
+  const icons = { anomaly: '🔴', latency: '🟡', error: '🟠' };
+  panel.innerHTML = alerts.map(a => `
+    <div class="alert-item ${a.type}">
+      <span class="alert-icon">${icons[a.type] || '⚠️'}</span>
+      <div class="alert-body">
+        <strong>${a.api_type?.toUpperCase() || 'API'} — ${a.endpoint_or_operation || ''}</strong>
+        <span>${a.value} · ${a.timestamp ? new Date(a.timestamp).toLocaleTimeString() : ''}</span>
+      </div>
+    </div>`).join('');
+}
+
+function updateMetrics(data) {
+  const s = data.summary || {};
+  setKpi('kpi-total', s.total_requests ?? 0);
+  setKpi('kpi-failures', s.total_failures ?? 0);
+  setKpi('kpi-success', (s.success_rate ?? 0) + '%');
+  setKpi('kpi-error', (s.error_rate ?? 0) + '%');
+  setKpi('kpi-avg', (s.avg_response_time_ms ?? 0) + ' ms');
+  setKpi('kpi-median', (s.median_response_time_ms ?? 0) + ' ms');
+  setKpi('kpi-p95', (s.p95_response_time_ms ?? 0) + ' ms');
+  setKpi('kpi-p99', (s.p99_response_time_ms ?? 0) + ' ms');
+
+  // Latency time series
+  const now = new Date().toLocaleTimeString();
+  slide(latencyChart, now, s.avg_response_time_ms ?? 0, s.p95_response_time_ms ?? 0);
+
+  // Status distribution
+  const sc = s.status_counts || {};
+  statusChart.data.labels = Object.keys(sc);
+  statusChart.data.datasets[0].data = Object.values(sc);
+  statusChart.update('none');
+
+  // Endpoint traffic
+  const ep = s.endpoints || {};
+  endpointChart.data.labels = Object.keys(ep);
+  endpointChart.data.datasets[0].data = Object.values(ep);
+  endpointChart.update('none');
+
+  document.getElementById('last-updated').textContent = data.updated_at ? new Date(data.updated_at).toLocaleTimeString() : new Date().toLocaleTimeString();
+
+  // Error rate alert
+  if ((s.error_rate ?? 0) > 5) pushAlert({ type: 'error', api_type: 'REST', endpoint_or_operation: 'global', value: `Taux d'erreur ${s.error_rate}%`, timestamp: new Date().toISOString() });
+}
+
+// ── Alerts polling ───────────────────────────────────────────────────
+async function fetchAlerts() {
+  try {
+    const r = await fetch('/api/alerts');
+    if (!r.ok) return;
+    const data = await r.json();
+    if (Array.isArray(data) && data.length > 0) {
+      data.slice(0, 5).forEach(a => pushAlert(a));
+    }
+  } catch (e) { /* silent */ }
+}
+
+// ── WebSocket with polling fallback ──────────────────────────────────
+let wsReconnectTimer = null;
+
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  const ws = new WebSocket(`${proto}://${location.host}/ws/metrics`);
+  const badge = document.getElementById('ws-status');
+
+  ws.onopen = () => { badge.textContent = '🟢 Live'; badge.className = 'ws-badge'; clearInterval(wsReconnectTimer); };
+  ws.onmessage = e => { try { updateMetrics(JSON.parse(e.data)); } catch(_) {} };
+  ws.onclose = () => {
+    badge.textContent = '🔴 Reconnexion…'; badge.className = 'ws-badge disconnected';
+    wsReconnectTimer = setTimeout(connectWS, 5000);
+  };
+  ws.onerror = () => ws.close();
+}
+
+async function pollFallback() {
+  try {
+    const r = await fetch('/metrics/realtime');
+    if (r.ok) updateMetrics(await r.json());
+  } catch (e) { console.warn('Polling failed', e); }
+}
+
+connectWS();
+setInterval(pollFallback, 5000);
+setInterval(fetchAlerts, 8000);
+fetchAlerts();
+pollFallback();
+</script>
+</body>
+</html>

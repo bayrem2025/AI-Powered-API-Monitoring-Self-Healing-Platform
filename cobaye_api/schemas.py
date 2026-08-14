@@ -16,6 +16,8 @@ class User(BaseModel):
     email: str = Field(..., description="Adresse email")
     created_at: datetime = Field(..., description="Date de création du compte")
 
+    model_config = {"from_attributes": True}
+
 
 class UserCreate(BaseModel):
     """Payload pour la création d'un utilisateur."""
@@ -29,6 +31,8 @@ class Product(BaseModel):
     name: str = Field(..., description="Nom du produit")
     price: float = Field(..., gt=0, description="Prix en euros")
     stock: int = Field(..., ge=0, description="Quantité en stock")
+
+    model_config = {"from_attributes": True}
 
 
 class OrderStatus(str, Enum):
@@ -49,6 +53,8 @@ class Order(BaseModel):
     status: OrderStatus = Field(default=OrderStatus.PENDING, description="Statut de la commande")
     timestamp: datetime = Field(..., description="Date et heure de la commande")
 
+    model_config = {"from_attributes": True}
+
 
 class CheckoutPayload(BaseModel):
     """Payload pour passer une commande."""
@@ -62,3 +68,5 @@ class HealthResponse(BaseModel):
     status: str
     version: str
     uptime_seconds: float
+
+    model_config = {"from_attributes": True}

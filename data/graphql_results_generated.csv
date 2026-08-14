@@ -1,0 +1,1001 @@
+timestamp,operation,operation_name,query_sample,status_code,latency_ms,estimated_cost,response_size_bytes,field_count,max_depth
+2026-07-14T12:41:59.666592,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,33.67,132,3040,19,2
+2026-07-14T12:57:26.291187,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,46.117,140,2460,15,6
+2026-07-14T12:24:58.085634,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.843,17,511,7,5
+2026-07-14T12:42:18.432496,query,,{ products { id name price inStock } },200,8.585,40,1909,23,5
+2026-07-14T12:44:57.149484,query,,{ orders { id total status items { product_id quantity } } },200,9.34,36,1513,17,3
+2026-07-14T12:32:29.112283,query,,{ orders { id total status items { product_id quantity } } },200,8.429,14,455,7,1
+2026-07-14T12:35:44.664932,query,,{ orders { id total status items { product_id quantity } } },200,13.282,45,624,16,3
+2026-07-14T12:10:14.160091,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.771,61,575,25,6
+2026-07-14T12:17:57.804434,query,,{ orders { id total status items { product_id quantity } } },200,7.944,19,385,11,3
+2026-07-14T12:56:10.916852,query,,{ products { id name price inStock } },200,10.983,8,400,4,2
+2026-07-14T12:57:20.640732,query,,{ products { id name price inStock } },200,11.78,14,348,4,1
+2026-07-14T12:21:39.824314,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.429,5,122,2,2
+2026-07-14T12:35:31.336376,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.989,27,1000,10,6
+2026-07-14T12:21:13.940894,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.144,30,3960,20,4
+2026-07-14T12:18:14.645662,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,6.997,22,1440,16,3
+2026-07-14T12:47:47.950213,query,,{ orders { id total status items { product_id quantity } } },200,14.322,59,1320,20,2
+2026-07-14T12:49:05.564513,query,,{ orders { id total status items { product_id quantity } } },200,11.518,6,112,2,2
+2026-07-14T12:53:16.432769,query,,{ products { id name price inStock } },200,8.937,35,3186,18,4
+2026-07-14T12:18:09.111187,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,13.242,10,208,4,1
+2026-07-14T12:41:52.214882,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.614,45,2288,16,4
+2026-07-14T12:56:24.491592,query,,{ products { id name price inStock } },200,14.358,15,792,4,2
+2026-07-14T13:07:17.839738,query,,{ orders { id total status items { product_id quantity } } },200,10.154,19,336,8,4
+2026-07-14T12:38:49.998640,subscription,,{ products { id name price inStock } },200,64.891,17,100,1,1
+2026-07-14T12:16:43.526451,query,,{ products { id name price inStock } },200,8.593,36,1008,21,6
+2026-07-14T12:42:27.763502,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.682,42,2720,16,1
+2026-07-14T12:13:13.272601,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.672,26,1550,10,5
+2026-07-14T12:33:13.970364,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.312,52,1950,25,8
+2026-07-14T13:00:55.920955,query,,{ products { id name price inStock } },200,10.267,10,855,5,3
+2026-07-14T12:18:22.254968,query,,{ orders { id total status items { product_id quantity } } },200,10.244,22,1566,9,7
+2026-07-14T12:57:45.449183,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.85,9,459,3,1
+2026-07-14T12:43:59.564556,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.545,15,215,5,3
+2026-07-14T12:47:39.281871,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,13.653,63,4600,23,6
+2026-07-14T13:06:58.309729,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.462,39,2600,20,7
+2026-07-14T12:10:17.008408,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.021,30,1218,21,2
+2026-07-14T12:11:14.265253,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,6.944,26,528,16,5
+2026-07-14T12:17:21.820210,query,,{ products { id name price inStock } },200,9.24,6,174,3,3
+2026-07-14T12:14:32.412079,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,28.804,107,522,18,5
+2026-07-14T12:26:18.666343,query,,{ products { id name price inStock } },200,11.781,54,4278,23,7
+2026-07-14T12:52:44.750430,query,,{ products { id name price inStock } },200,10.538,39,1785,17,5
+2026-07-14T13:04:34.323696,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.996,6,100,2,1
+2026-07-14T13:06:59.669804,query,,{ orders { id total status items { product_id quantity } } },200,7.464,34,2992,22,6
+2026-07-14T12:40:38.548844,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.379,19,240,10,8
+2026-07-14T12:40:43.218083,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.441,13,441,9,3
+2026-07-14T13:03:38.077258,mutation,,{ orders { id total status items { product_id quantity } } },200,34.728,145,1260,21,2
+2026-07-14T12:14:46.875391,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,6.442,29,924,22,2
+2026-07-14T13:03:40.368265,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.859,12,1106,7,6
+2026-07-14T13:02:16.046086,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,78.82,16,134,1,1
+2026-07-14T12:43:40.923006,mutation,,{ orders { id total status items { product_id quantity } } },200,35.589,71,1000,10,6
+2026-07-14T12:39:00.319859,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.101,11,665,7,2
+2026-07-14T12:34:10.984518,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.696,44,1767,19,2
+2026-07-14T12:09:28.577322,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,55.025,221,2140,20,2
+2026-07-14T12:17:24.730163,query,,{ orders { id total status items { product_id quantity } } },200,7.858,33,3108,21,3
+2026-07-14T12:30:57.356150,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.463,42,2002,22,8
+2026-07-14T13:01:31.791087,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,43.362,87,620,10,2
+2026-07-14T12:49:15.122383,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.68,39,2980,20,2
+2026-07-14T12:22:29.297819,query,,{ products { id name price inStock } },200,7.228,14,568,8,3
+2026-07-14T12:44:36.351513,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,33.395,11,199,1,1
+2026-07-14T12:19:29.672623,query,,{ orders { id total status items { product_id quantity } } },200,12.047,63,750,25,8
+2026-07-14T12:29:37.032298,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.687,34,1254,19,2
+2026-07-14T13:01:10.592897,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.608,35,360,15,4
+2026-07-14T12:17:15.485165,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.952,30,1820,14,1
+2026-07-14T13:05:11.912587,mutation,,{ products { id name price inStock } },200,18.365,40,506,11,6
+2026-07-14T12:08:59.288009,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.712,39,2370,15,3
+2026-07-14T12:38:08.983329,query,,{ products { id name price inStock } },200,11.169,45,990,18,2
+2026-07-14T12:46:26.138982,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.84,18,736,8,6
+2026-07-14T12:18:06.363820,query,,{ products { id name price inStock } },200,8.697,27,1136,16,5
+2026-07-14T13:00:41.557654,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.258,18,410,10,3
+2026-07-14T12:47:56.135898,query,,{ orders { id total status items { product_id quantity } } },200,6.063,8,228,6,3
+2026-07-14T12:49:35.138589,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.819,28,1050,15,3
+2026-07-14T12:55:13.932907,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,13.466,55,532,19,8
+2026-07-14T12:56:45.225745,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,36.433,139,988,19,8
+2026-07-14T12:35:57.112720,query,,{ products { id name price inStock } },200,12.685,24,1296,8,7
+2026-07-14T12:18:36.654151,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.07,9,788,4,1
+2026-07-14T12:40:32.331455,mutation,,{ orders { id total status items { product_id quantity } } },200,30.527,132,3885,21,5
+2026-07-14T12:43:04.171698,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.81,24,2101,11,1
+2026-07-14T12:24:02.450287,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.08,15,231,7,7
+2026-07-14T13:02:18.058332,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.553,11,321,3,2
+2026-07-14T12:27:00.270845,query,,{ products { id name price inStock } },200,12.323,19,1592,8,1
+2026-07-14T12:32:46.270083,query,,{ orders { id total status items { product_id quantity } } },200,10.379,27,1764,12,7
+2026-07-14T13:03:43.540204,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.74,32,377,13,1
+2026-07-14T12:27:18.495018,subscription,,{ orders { id total status items { product_id quantity } } },200,58.467,109,999,9,5
+2026-07-14T12:58:40.742415,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.115,7,102,1,1
+2026-07-14T12:23:26.607605,query,,{ orders { id total status items { product_id quantity } } },200,10.696,32,533,13,4
+2026-07-14T12:19:27.440503,query,,{ orders { id total status items { product_id quantity } } },200,5.788,13,640,10,5
+2026-07-14T13:07:09.704824,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,55.787,126,1100,11,4
+2026-07-14T12:24:47.010972,query,,{ orders { id total status items { product_id quantity } } },200,10.019,21,1120,8,4
+2026-07-14T12:42:25.582091,query,,{ orders { id total status items { product_id quantity } } },200,10.686,16,384,6,5
+2026-07-14T12:25:04.229231,query,,{ products { id name price inStock } },200,10.787,41,3781,19,3
+2026-07-14T12:53:51.282179,query,,{ products { id name price inStock } },200,10.461,31,1391,13,2
+2026-07-14T12:55:06.942547,query,,{ products { id name price inStock } },200,10.577,40,2584,17,2
+2026-07-14T12:22:41.756469,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.094,53,550,25,3
+2026-07-14T13:04:33.556704,mutation,,{ orders { id total status items { product_id quantity } } },200,30.857,143,3289,23,8
+2026-07-14T12:36:45.245097,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,6.387,11,318,6,4
+2026-07-14T12:34:01.487840,query,,{ products { id name price inStock } },200,11.626,52,3507,21,8
+2026-07-14T12:29:11.805859,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.553,31,1575,15,5
+2026-07-14T12:41:31.841394,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.939,20,1441,11,4
+2026-07-14T12:10:32.021066,subscription,,{ products { id name price inStock } },200,56.454,180,1856,16,2
+2026-07-14T12:22:46.968483,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.992,18,1062,6,6
+2026-07-14T12:41:22.642952,query,,{ orders { id total status items { product_id quantity } } },200,12.951,57,1672,22,2
+2026-07-14T12:15:29.194032,query,,{ products { id name price inStock } },200,13.511,70,2100,25,8
+2026-07-14T12:39:59.425942,query,,{ products { id name price inStock } },200,11.387,57,1200,24,1
+2026-07-14T12:20:39.476746,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.775,8,164,4,2
+2026-07-14T12:11:35.596584,subscription,,{ orders { id total status items { product_id quantity } } },200,44.597,30,246,3,3
+2026-07-14T12:12:02.953710,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,30.181,12,176,2,2
+2026-07-14T12:27:34.684260,query,,{ orders { id total status items { product_id quantity } } },200,11.592,58,1150,25,2
+2026-07-14T12:33:36.646247,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.635,36,2450,14,8
+2026-07-14T12:44:27.732766,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,33.49,47,1148,7,5
+2026-07-14T13:08:36.339905,query,,{ orders { id total status items { product_id quantity } } },200,7.491,18,264,12,2
+2026-07-14T12:49:13.127047,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,6.116,3,411,3,1
+2026-07-14T12:31:14.736588,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.265,36,2310,21,7
+2026-07-14T12:40:53.976581,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,52.866,89,632,8,6
+2026-07-14T12:25:34.219138,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.274,36,1035,23,1
+2026-07-14T12:33:44.953515,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.549,47,748,17,3
+2026-07-14T12:57:55.026444,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.87,20,2100,12,6
+2026-07-14T12:23:41.012354,mutation,,{ orders { id total status items { product_id quantity } } },200,27.08,73,325,13,4
+2026-07-14T13:03:41.257029,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.413,5,363,3,3
+2026-07-14T12:32:09.746141,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,6.517,18,1027,13,4
+2026-07-14T12:30:35.481534,query,,{ orders { id total status items { product_id quantity } } },200,7.976,25,1950,13,3
+2026-07-14T12:35:12.447687,query,,{ orders { id total status items { product_id quantity } } },200,11.0,53,4071,23,7
+2026-07-14T12:45:19.522555,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.834,8,267,3,3
+2026-07-14T12:45:22.880794,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,23.378,81,697,17,6
+2026-07-14T12:40:55.569634,query,,{ orders { id total status items { product_id quantity } } },200,10.541,33,2070,15,6
+2026-07-14T12:26:02.900663,query,,{ orders { id total status items { product_id quantity } } },200,8.965,32,1024,16,1
+2026-07-14T12:12:06.410869,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,26.273,103,570,19,2
+2026-07-14T12:15:55.650494,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,34.883,63,1683,9,7
+2026-07-14T12:15:47.573374,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,21.479,6,100,1,1
+2026-07-14T13:06:30.478839,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.213,27,1007,19,4
+2026-07-14T12:10:07.507671,query,,{ products { id name price inStock } },200,9.49,50,1625,25,7
+2026-07-14T12:21:12.275679,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.446,26,578,17,8
+2026-07-14T12:55:08.174262,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.967,25,840,15,7
+2026-07-14T12:15:03.689666,mutation,,{ products { id name price inStock } },200,29.481,73,1884,12,4
+2026-07-14T12:15:07.915696,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.518,52,1250,25,5
+2026-07-14T12:54:09.286087,mutation,,{ products { id name price inStock } },200,28.968,77,338,13,1
+2026-07-14T12:15:05.177803,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,26.919,63,638,11,1
+2026-07-14T12:38:28.306408,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.853,15,791,7,3
+2026-07-14T12:46:20.201528,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.99,18,858,6,1
+2026-07-14T13:01:14.899660,query,,{ products { id name price inStock } },200,10.475,32,1575,15,7
+2026-07-14T12:53:59.214447,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.269,28,2664,18,1
+2026-07-14T12:38:49.295116,query,,{ orders { id total status items { product_id quantity } } },200,10.368,26,737,11,1
+2026-07-14T12:18:32.068650,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.86,28,2275,13,1
+2026-07-14T12:10:21.015690,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.981,36,2064,16,7
+2026-07-14T12:41:24.243214,query,,{ products { id name price inStock } },200,7.504,34,4180,22,6
+2026-07-14T12:18:25.323353,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.73,26,1905,15,3
+2026-07-14T12:24:01.443070,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.591,27,1027,13,8
+2026-07-14T12:24:05.906593,query,,{ orders { id total status items { product_id quantity } } },200,9.546,25,1428,12,3
+2026-07-14T12:21:01.002516,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.485,42,2275,25,4
+2026-07-14T12:14:30.150602,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,24.79,107,2394,21,6
+2026-07-14T12:50:12.271105,query,,{ products { id name price inStock } },200,11.324,18,904,8,6
+2026-07-14T12:25:10.178906,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,24.905,127,675,25,7
+2026-07-14T12:33:43.339957,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.681,53,2600,25,3
+2026-07-14T12:23:28.784250,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.433,38,2376,18,4
+2026-07-14T12:37:57.305746,query,,{ products { id name price inStock } },200,6.129,8,168,6,4
+2026-07-14T12:38:10.772245,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,30.781,31,665,5,4
+2026-07-14T12:29:17.092508,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,6.308,20,1920,15,8
+2026-07-14T12:37:16.219954,query,,{ products { id name price inStock } },200,10.159,50,1968,24,6
+2026-07-14T12:54:23.262786,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,57.378,199,1003,17,6
+2026-07-14T12:12:04.201951,query,,{ products { id name price inStock } },200,11.55,50,2500,20,3
+2026-07-14T12:54:40.499219,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.154,16,490,7,5
+2026-07-14T12:59:34.930355,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.419,58,4900,25,4
+2026-07-14T12:57:11.273450,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,45.748,223,2304,24,2
+2026-07-14T12:46:37.289183,mutation,,{ products { id name price inStock } },200,26.867,39,252,7,1
+2026-07-14T13:04:54.655688,query,,{ orders { id total status items { product_id quantity } } },200,11.411,23,225,9,8
+2026-07-14T13:01:16.359307,query,,{ products { id name price inStock } },200,10.325,52,2975,25,2
+2026-07-14T12:59:55.615315,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.754,10,366,3,1
+2026-07-14T13:04:21.354838,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,39.952,168,3381,21,7
+2026-07-14T12:50:52.441690,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.989,23,909,9,6
+2026-07-14T13:04:14.834451,query,,{ orders { id total status items { product_id quantity } } },200,9.413,38,836,19,4
+2026-07-14T12:59:18.516622,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.405,32,1326,17,8
+2026-07-14T12:19:55.314131,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,60.458,17,123,1,1
+2026-07-14T12:41:40.957141,query,,{ orders { id total status items { product_id quantity } } },200,8.389,19,2156,11,7
+2026-07-14T13:03:49.338737,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.005,52,546,21,1
+2026-07-14T12:38:43.693660,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.153,52,4008,24,4
+2026-07-14T13:05:20.545545,mutation,,{ products { id name price inStock } },200,34.198,113,736,16,1
+2026-07-14T12:47:00.290620,query,,{ orders { id total status items { product_id quantity } } },200,10.431,26,348,12,4
+2026-07-14T12:31:17.299996,query,,{ products { id name price inStock } },200,9.861,2,100,1,1
+2026-07-14T12:25:34.431508,query,,{ orders { id total status items { product_id quantity } } },200,10.032,32,2880,15,7
+2026-07-14T12:54:27.791462,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.628,51,2256,24,6
+2026-07-14T13:08:34.061065,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,54.957,255,920,23,2
+2026-07-14T12:25:24.961598,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,62.137,240,2641,19,4
+2026-07-14T12:31:25.704527,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.483,53,2438,23,4
+2026-07-14T13:02:33.754768,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.68,19,632,8,2
+2026-07-14T12:23:48.512112,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.837,24,2156,11,5
+2026-07-14T13:08:12.350166,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.028,9,685,5,4
+2026-07-14T13:07:07.250440,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,66.09,136,250,10,8
+2026-07-14T12:19:37.564571,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.729,7,186,3,1
+2026-07-14T12:55:14.456689,query,,{ orders { id total status items { product_id quantity } } },500,11.699,49,1880,20,7
+2026-07-14T13:00:39.931767,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.392,18,1710,9,8
+2026-07-14T12:16:59.571687,query,,{ products { id name price inStock } },200,8.83,30,544,17,8
+2026-07-14T12:18:06.467063,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.902,23,432,12,3
+2026-07-14T12:58:36.060893,query,,{ orders { id total status items { product_id quantity } } },200,8.063,33,2016,18,1
+2026-07-14T13:03:39.829730,mutation,,{ orders { id total status items { product_id quantity } } },200,24.557,25,785,5,2
+2026-07-14T12:35:52.839103,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.172,28,2172,12,8
+2026-07-14T12:23:31.577420,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.86,3,153,1,1
+2026-07-14T12:44:29.124332,query,,{ orders { id total status items { product_id quantity } } },200,8.589,10,785,5,3
+2026-07-14T13:08:47.393363,query,,{ products { id name price inStock } },200,11.374,43,2318,19,4
+2026-07-14T13:01:32.351967,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.449,26,2052,12,2
+2026-07-14T12:56:51.675619,mutation,,{ products { id name price inStock } },400,27.417,124,3124,22,5
+2026-07-14T12:53:53.049140,query,,{ products { id name price inStock } },200,9.315,36,2718,18,1
+2026-07-14T12:59:20.646592,query,,{ orders { id total status items { product_id quantity } } },200,10.762,27,2028,13,3
+2026-07-14T12:38:57.537248,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.872,3,100,2,2
+2026-07-14T13:03:39.680399,query,,{ products { id name price inStock } },200,12.095,51,1953,21,7
+2026-07-14T13:00:53.234747,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,30.165,11,100,1,1
+2026-07-14T12:15:06.932189,query,,{ products { id name price inStock } },200,12.435,30,288,12,2
+2026-07-14T13:07:05.129186,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.606,7,100,2,1
+2026-07-14T12:50:21.055331,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.876,48,912,19,1
+2026-07-14T12:14:41.157554,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,41.644,46,405,5,4
+2026-07-14T12:13:33.777891,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.945,31,1350,15,8
+2026-07-14T12:38:02.385553,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.094,44,2220,20,5
+2026-07-14T12:45:24.382308,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.097,16,1161,9,1
+2026-07-14T12:49:25.762836,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,6.356,3,100,1,1
+2026-07-14T12:13:01.064712,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.164,46,3420,19,1
+2026-07-14T12:15:05.498135,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.431,14,1080,6,4
+2026-07-14T12:31:40.163678,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,39.745,179,3564,22,3
+2026-07-14T12:13:31.275837,query,,{ orders { id total status items { product_id quantity } } },200,13.187,31,1848,11,7
+2026-07-14T12:37:19.131401,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.811,44,3332,17,5
+2026-07-14T12:35:07.726432,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,48.576,88,1350,9,4
+2026-07-14T12:12:54.382838,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,14.114,12,477,3,2
+2026-07-14T13:06:40.530287,query,,{ products { id name price inStock } },200,6.295,9,340,4,1
+2026-07-14T12:59:04.621738,query,,{ orders { id total status items { product_id quantity } } },200,10.676,5,154,2,1
+2026-07-14T12:45:13.811050,mutation,,{ products { id name price inStock } },200,29.045,150,4500,25,3
+2026-07-14T13:02:59.207969,mutation,,{ products { id name price inStock } },200,34.676,156,4334,22,7
+2026-07-14T12:46:04.326574,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.333,21,1397,11,5
+2026-07-14T12:19:27.851950,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.582,41,3610,19,6
+2026-07-14T12:27:52.943916,query,,{ products { id name price inStock } },200,7.147,7,597,3,2
+2026-07-14T12:42:16.280460,query,,{ orders { id total status items { product_id quantity } } },200,8.672,24,1430,13,4
+2026-07-14T12:32:11.052705,query,,{ orders { id total status items { product_id quantity } } },200,10.843,51,2970,22,7
+2026-07-14T12:26:33.502558,query,,{ orders { id total status items { product_id quantity } } },200,11.264,9,316,4,2
+2026-07-14T13:05:25.467878,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.286,40,504,18,2
+2026-07-14T12:56:22.533906,query,,{ products { id name price inStock } },200,10.124,28,1508,13,1
+2026-07-14T12:27:10.135451,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},500,10.695,52,1408,22,2
+2026-07-14T12:59:23.251076,query,,{ products { id name price inStock } },200,8.709,33,1836,17,2
+2026-07-14T12:31:12.552655,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.533,7,100,2,1
+2026-07-14T12:12:44.051001,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,14.703,46,2805,15,8
+2026-07-14T12:55:38.950874,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.639,22,1264,8,8
+2026-07-14T12:48:13.282078,subscription,,{ orders { id total status items { product_id quantity } } },200,42.15,213,1425,25,8
+2026-07-14T12:26:49.584372,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.369,41,3940,20,7
+2026-07-14T13:01:53.420385,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.819,17,912,8,4
+2026-07-14T12:10:45.412314,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,6.78,30,1340,20,1
+2026-07-14T12:12:51.462442,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.083,32,2895,15,3
+2026-07-14T13:02:23.904089,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,24.572,52,570,10,4
+2026-07-14T12:29:20.246299,query,,{ products { id name price inStock } },200,8.116,38,1403,23,2
+2026-07-14T13:03:52.793641,query,,{ products { id name price inStock } },200,9.421,22,1908,12,2
+2026-07-14T13:02:20.814757,query,,{ products { id name price inStock } },200,11.667,31,1846,13,7
+2026-07-14T13:04:08.956066,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.22,32,2227,17,3
+2026-07-14T12:35:20.873584,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,27.259,138,4675,25,4
+2026-07-14T12:43:28.933348,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.268,44,2376,24,8
+2026-07-14T13:00:08.876646,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.435,37,1558,19,3
+2026-07-14T12:09:31.982160,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},500,8.563,25,1846,13,4
+2026-07-14T12:21:14.857853,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.407,40,3014,22,2
+2026-07-14T12:26:28.134351,query,,{ orders { id total status items { product_id quantity } } },200,7.977,7,100,2,1
+2026-07-14T13:00:33.906875,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.408,23,560,10,3
+2026-07-14T12:56:36.150139,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.129,45,2376,18,5
+2026-07-14T12:48:50.363800,query,,{ orders { id total status items { product_id quantity } } },200,11.099,54,4094,23,4
+2026-07-14T13:02:35.589199,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,31.542,97,1995,15,3
+2026-07-14T13:04:06.635765,mutation,,{ products { id name price inStock } },200,21.04,69,1856,16,2
+2026-07-14T13:01:36.933368,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.665,51,2992,22,3
+2026-07-14T12:57:36.120925,query,,{ products { id name price inStock } },200,14.185,67,483,23,2
+2026-07-14T12:48:43.480766,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.197,38,3320,20,6
+2026-07-14T13:01:37.247144,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.461,36,1376,16,5
+2026-07-14T12:39:50.951813,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,19.884,68,1824,16,7
+2026-07-14T12:36:26.199328,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,46.89,114,2388,12,3
+2026-07-14T12:12:16.375584,mutation,,{ orders { id total status items { product_id quantity } } },200,25.795,101,1273,19,1
+2026-07-14T12:25:41.863521,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.438,17,1184,8,5
+2026-07-14T12:52:51.168512,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.145,27,1776,16,7
+2026-07-14T12:19:34.718382,query,,{ orders { id total status items { product_id quantity } } },200,12.861,48,2070,18,8
+2026-07-14T13:03:53.705914,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.791,10,546,3,1
+2026-07-14T12:54:20.912340,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.911,28,1392,12,6
+2026-07-14T12:46:08.674681,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.911,49,1775,25,8
+2026-07-14T13:03:26.879639,query,,{ orders { id total status items { product_id quantity } } },200,7.148,18,1430,13,6
+2026-07-14T12:38:03.806843,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.435,19,1595,11,7
+2026-07-14T12:20:11.493896,query,,{ orders { id total status items { product_id quantity } } },200,10.591,34,900,15,6
+2026-07-14T12:58:40.067851,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.635,14,1099,7,4
+2026-07-14T13:01:20.926951,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,41.024,13,171,1,1
+2026-07-14T12:39:57.608479,query,,{ products { id name price inStock } },200,11.871,9,692,4,3
+2026-07-14T12:53:42.083443,mutation,,{ orders { id total status items { product_id quantity } } },200,21.895,35,464,8,8
+2026-07-14T12:16:02.206968,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.118,20,742,14,6
+2026-07-14T12:58:39.156541,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.462,21,981,9,1
+2026-07-14T12:34:54.965200,query,,{ products { id name price inStock } },200,4.61,3,100,1,1
+2026-07-14T12:39:58.128532,mutation,,{ orders { id total status items { product_id quantity } } },200,27.901,103,1260,18,7
+2026-07-14T12:15:24.197235,subscription,,{ products { id name price inStock } },200,71.472,343,912,24,7
+2026-07-14T12:42:10.725595,query,,{ products { id name price inStock } },200,11.297,38,3196,17,1
+2026-07-14T13:03:25.512537,query,,{ products { id name price inStock } },200,8.82,14,264,8,1
+2026-07-14T12:15:04.002960,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.853,35,2655,15,2
+2026-07-14T12:54:55.137807,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.763,6,100,2,1
+2026-07-14T12:32:11.537361,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,6.942,25,2805,15,2
+2026-07-14T12:11:11.886651,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,6.759,28,1672,19,4
+2026-07-14T12:33:24.881328,subscription,,{ orders { id total status items { product_id quantity } } },200,48.915,30,600,3,1
+2026-07-14T12:31:08.060304,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,25.044,116,667,23,7
+2026-07-14T12:35:39.865545,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.71,14,555,5,3
+2026-07-14T12:09:19.327108,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.921,29,1980,11,4
+2026-07-14T12:21:09.400826,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.079,16,720,9,8
+2026-07-14T12:53:12.340478,query,,{ orders { id total status items { product_id quantity } } },200,9.107,23,2076,12,6
+2026-07-14T12:50:53.776781,query,,{ products { id name price inStock } },200,11.545,17,594,6,3
+2026-07-14T12:43:29.228145,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.024,25,418,11,5
+2026-07-14T12:45:11.246762,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.961,40,2620,20,8
+2026-07-14T12:18:35.151154,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.632,58,546,21,6
+2026-07-14T12:41:45.797672,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.36,27,2475,15,1
+2026-07-14T13:07:56.902801,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,13.573,48,414,18,7
+2026-07-14T12:42:37.730413,query,,{ products { id name price inStock } },200,5.127,17,1428,14,7
+2026-07-14T12:09:19.416318,mutation,,{ orders { id total status items { product_id quantity } } },200,29.244,37,216,6,4
+2026-07-14T12:33:11.506328,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.742,13,196,7,7
+2026-07-14T12:26:49.060592,query,,{ products { id name price inStock } },200,8.6,35,450,18,6
+2026-07-14T13:02:16.974742,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.378,8,117,3,2
+2026-07-14T12:10:34.081046,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,22.491,49,1720,10,7
+2026-07-14T13:01:59.772465,query,,{ products { id name price inStock } },400,11.891,40,1665,15,1
+2026-07-14T12:10:00.428075,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,24.609,20,780,4,3
+2026-07-14T12:43:28.062698,query,,{ products { id name price inStock } },200,11.131,58,2075,25,5
+2026-07-14T12:35:56.182777,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,50.63,20,376,2,2
+2026-07-14T12:28:15.837936,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.766,6,492,3,1
+2026-07-14T12:40:31.793393,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.611,24,2379,13,2
+2026-07-14T12:17:34.904077,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.192,46,2990,23,2
+2026-07-14T12:42:27.534507,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,31.248,26,644,4,4
+2026-07-14T13:04:22.269366,mutation,,{ orders { id total status items { product_id quantity } } },200,16.897,5,100,1,1
+2026-07-14T12:55:06.335912,query,,{ products { id name price inStock } },200,9.629,11,294,6,1
+2026-07-14T13:01:08.318934,query,,{ orders { id total status items { product_id quantity } } },200,12.945,21,288,8,6
+2026-07-14T12:51:38.168314,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.097,47,3458,19,2
+2026-07-14T12:22:59.616548,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.09,63,4050,25,1
+2026-07-14T12:56:31.400759,subscription,,{ orders { id total status items { product_id quantity } } },200,52.409,266,1150,25,6
+2026-07-14T12:41:42.980266,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,68.138,235,2771,17,8
+2026-07-14T12:39:03.916475,query,,{ orders { id total status items { product_id quantity } } },200,11.554,41,2608,16,2
+2026-07-14T12:25:10.465350,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.057,54,1464,24,4
+2026-07-14T12:39:49.771748,query,,{ products { id name price inStock } },200,13.812,10,117,3,2
+2026-07-14T12:53:47.749235,query,,{ products { id name price inStock } },200,6.841,10,1204,7,1
+2026-07-14T12:35:30.586300,query,,{ orders { id total status items { product_id quantity } } },200,11.336,38,1479,17,3
+2026-07-14T12:40:57.194942,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.32,15,455,5,5
+2026-07-14T12:13:01.977192,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,51.796,232,4378,22,7
+2026-07-14T12:27:48.241221,query,,{ products { id name price inStock } },200,9.26,12,240,5,4
+2026-07-14T12:16:11.720550,query,,{ products { id name price inStock } },200,12.025,40,1513,17,2
+2026-07-14T12:39:34.870101,query,,{ orders { id total status items { product_id quantity } } },200,10.737,24,2035,11,1
+2026-07-14T13:01:03.083223,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,57.451,242,2373,21,4
+2026-07-14T12:22:25.264912,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,6.476,33,1900,25,3
+2026-07-14T12:55:53.667736,query,,{ orders { id total status items { product_id quantity } } },200,10.234,17,1016,8,8
+2026-07-14T12:19:05.508091,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,6.116,25,1729,19,2
+2026-07-14T12:52:10.014587,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,38.26,161,3948,21,1
+2026-07-14T13:08:08.471947,query,,{ orders { id total status items { product_id quantity } } },200,9.338,47,3672,24,4
+2026-07-14T12:52:59.449152,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,23.238,53,528,11,1
+2026-07-14T12:44:28.624904,query,,{ orders { id total status items { product_id quantity } } },200,8.469,42,3525,25,5
+2026-07-14T12:12:21.656259,query,,{ products { id name price inStock } },200,11.157,30,1287,13,8
+2026-07-14T12:12:42.520846,query,,{ products { id name price inStock } },200,9.82,32,994,14,7
+2026-07-14T12:28:56.057200,query,,{ orders { id total status items { product_id quantity } } },200,10.785,35,2832,16,7
+2026-07-14T12:54:08.942163,query,,{ products { id name price inStock } },200,8.778,8,780,5,2
+2026-07-14T12:12:12.563643,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.32,40,3476,22,6
+2026-07-14T12:58:39.351094,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.604,17,994,7,5
+2026-07-14T13:05:53.623022,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,32.979,62,1332,9,7
+2026-07-14T12:47:47.566098,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.312,29,252,12,5
+2026-07-14T12:56:38.784142,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.801,53,672,24,4
+2026-07-14T12:21:30.620018,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.418,25,988,13,1
+2026-07-14T12:16:28.280998,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,13.188,10,576,4,2
+2026-07-14T12:09:31.900656,query,,{ orders { id total status items { product_id quantity } } },200,8.766,31,2159,17,2
+2026-07-14T12:28:34.492180,query,,{ orders { id total status items { product_id quantity } } },200,9.514,35,3332,17,1
+2026-07-14T12:47:05.882100,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.415,25,1716,13,8
+2026-07-14T13:04:40.965312,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,13.851,70,2640,24,6
+2026-07-14T12:46:54.413274,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,13.711,30,770,11,4
+2026-07-14T12:43:18.741362,query,,{ orders { id total status items { product_id quantity } } },200,9.738,7,644,4,2
+2026-07-14T12:36:24.836773,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.047,13,1188,6,4
+2026-07-14T13:04:46.111629,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.345,15,1134,7,6
+2026-07-14T12:09:30.674764,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,32.854,153,4255,23,5
+2026-07-14T12:29:23.499317,mutation,,{ orders { id total status items { product_id quantity } } },200,30.193,53,1312,8,1
+2026-07-14T12:11:55.104852,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.099,38,1040,16,5
+2026-07-14T12:12:04.814963,query,,{ products { id name price inStock } },200,11.216,30,1417,13,2
+2026-07-14T13:01:39.086175,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.89,27,1792,14,6
+2026-07-14T12:29:40.925514,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.683,58,4368,24,6
+2026-07-14T12:28:12.170965,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.592,16,210,6,4
+2026-07-14T12:34:24.639740,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.461,16,1584,11,4
+2026-07-14T12:12:03.221100,query,,{ orders { id total status items { product_id quantity } } },200,8.49,40,943,23,5
+2026-07-14T13:06:07.126816,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.749,23,2172,12,7
+2026-07-14T12:26:37.019477,mutation,,{ products { id name price inStock } },200,16.765,26,196,7,6
+2026-07-14T12:54:33.341228,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.631,45,810,18,2
+2026-07-14T12:09:49.813150,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.848,35,1881,19,6
+2026-07-14T12:23:01.948926,query,,{ products { id name price inStock } },200,6.737,27,3840,20,7
+2026-07-14T12:49:05.838986,query,,{ orders { id total status items { product_id quantity } } },200,12.394,40,1290,15,1
+2026-07-14T12:47:20.289679,mutation,,{ orders { id total status items { product_id quantity } } },200,26.593,88,2144,16,8
+2026-07-14T12:29:28.172245,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.939,25,540,15,1
+2026-07-14T12:43:51.771219,query,,{ orders { id total status items { product_id quantity } } },200,13.636,28,870,10,4
+2026-07-14T12:23:20.080359,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.854,28,2944,16,8
+2026-07-14T12:17:26.894782,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,6.981,16,948,12,2
+2026-07-14T12:41:32.427544,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.294,14,840,6,6
+2026-07-14T13:02:14.732622,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.547,22,896,8,3
+2026-07-14T12:16:42.149537,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.221,44,3400,20,7
+2026-07-14T12:54:19.697147,mutation,,{ orders { id total status items { product_id quantity } } },200,27.895,78,1736,14,6
+2026-07-14T12:59:58.437403,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.67,33,1356,12,8
+2026-07-14T12:58:50.502856,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,26.485,118,528,22,1
+2026-07-14T12:56:27.708893,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.806,36,3078,19,3
+2026-07-14T13:00:49.499799,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.612,44,1596,21,5
+2026-07-14T12:28:38.348623,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,13.209,51,1044,18,2
+2026-07-14T12:26:23.516945,query,,{ products { id name price inStock } },200,10.423,47,2730,21,8
+2026-07-14T13:08:31.104431,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.879,35,1980,15,4
+2026-07-14T12:54:53.307399,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.741,7,100,1,1
+2026-07-14T12:10:42.070828,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,55.96,94,1016,8,8
+2026-07-14T12:13:30.069814,subscription,,{ products { id name price inStock } },200,50.903,71,406,7,2
+2026-07-14T12:47:06.190999,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.683,10,424,4,1
+2026-07-14T12:59:27.660962,query,,{ products { id name price inStock } },200,10.443,50,4209,23,3
+2026-07-14T12:15:16.746921,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.703,15,1107,9,1
+2026-07-14T12:42:13.553381,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,54.936,187,714,17,8
+2026-07-14T12:23:42.472737,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,31.793,110,1258,17,8
+2026-07-14T12:33:50.581594,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,34.29,109,3024,16,4
+2026-07-14T12:41:00.029351,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.821,42,3610,19,8
+2026-07-14T12:30:41.168305,mutation,,{ orders { id total status items { product_id quantity } } },200,26.832,13,124,2,1
+2026-07-14T12:19:07.448097,query,,{ products { id name price inStock } },200,10.349,35,2610,15,6
+2026-07-14T12:54:33.832329,query,,{ orders { id total status items { product_id quantity } } },200,6.949,31,4400,22,4
+2026-07-14T12:32:30.551580,query,,{ products { id name price inStock } },200,7.665,38,696,24,5
+2026-07-14T12:57:51.656324,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.283,4,155,1,1
+2026-07-14T12:54:56.443018,query,,{ orders { id total status items { product_id quantity } } },200,10.013,46,529,23,2
+2026-07-14T12:35:25.874831,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.975,11,445,5,1
+2026-07-14T12:46:35.832026,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.481,48,3629,19,2
+2026-07-14T12:33:17.889642,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.838,54,1428,21,6
+2026-07-14T12:29:27.809641,query,,{ products { id name price inStock } },200,7.586,33,1533,21,7
+2026-07-14T12:58:32.881888,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.118,19,273,7,3
+2026-07-14T12:20:14.136971,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,33.368,58,752,8,2
+2026-07-14T12:32:19.870830,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.646,25,1222,13,1
+2026-07-14T12:48:50.234346,query,,{ orders { id total status items { product_id quantity } } },200,7.621,40,3174,23,5
+2026-07-14T12:25:32.564082,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.542,38,4137,21,6
+2026-07-14T13:05:47.201590,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.324,22,1742,13,2
+2026-07-14T12:49:56.379084,mutation,,{ orders { id total status items { product_id quantity } } },200,33.38,135,1840,20,3
+2026-07-14T12:33:07.044614,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.163,11,800,5,4
+2026-07-14T13:04:58.569470,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,47.459,67,1386,7,1
+2026-07-14T12:43:32.071880,mutation,,{ products { id name price inStock } },200,23.569,69,1820,14,6
+2026-07-14T12:40:46.861053,query,,{ products { id name price inStock } },500,9.35,9,159,3,1
+2026-07-14T12:40:01.940422,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.416,6,152,1,1
+2026-07-14T12:57:32.221393,query,,{ orders { id total status items { product_id quantity } } },200,10.97,28,996,12,5
+2026-07-14T12:59:29.934449,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,21.434,99,4048,22,1
+2026-07-14T12:57:54.353180,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.503,24,1480,10,2
+2026-07-14T12:49:01.909668,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.469,50,2244,22,1
+2026-07-14T12:15:04.092261,query,,{ orders { id total status items { product_id quantity } } },200,14.913,67,1764,21,8
+2026-07-14T13:06:37.413683,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.158,28,396,12,2
+2026-07-14T12:50:52.563056,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.883,7,131,1,1
+2026-07-14T12:52:35.588297,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.316,11,544,4,4
+2026-07-14T12:59:02.412439,query,,{ products { id name price inStock } },200,9.191,11,1000,5,3
+2026-07-14T12:52:27.104400,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.437,40,1995,19,5
+2026-07-14T12:47:52.204856,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.719,41,1805,19,5
+2026-07-14T12:11:18.330709,query,,{ products { id name price inStock } },200,10.051,31,1785,15,2
+2026-07-14T12:24:59.036053,query,,{ products { id name price inStock } },200,4.568,12,1782,11,8
+2026-07-14T12:51:07.251165,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,37.287,136,1440,18,4
+2026-07-14T12:19:22.727920,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.216,30,2646,14,8
+2026-07-14T12:29:21.471492,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.782,21,1408,11,3
+2026-07-14T12:44:05.251194,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.12,49,2142,21,1
+2026-07-14T12:15:42.452001,query,,{ products { id name price inStock } },200,11.127,11,102,3,1
+2026-07-14T13:02:38.111456,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,59.12,71,564,6,3
+2026-07-14T12:14:15.683798,query,,{ orders { id total status items { product_id quantity } } },200,11.989,13,915,5,4
+2026-07-14T12:32:13.281086,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.691,27,242,11,7
+2026-07-14T13:06:05.560860,mutation,,{ products { id name price inStock } },200,26.94,62,1738,11,4
+2026-07-14T12:26:44.594095,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.728,3,100,1,1
+2026-07-14T12:57:14.659010,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.562,10,630,5,2
+2026-07-14T12:38:51.655531,query,,{ orders { id total status items { product_id quantity } } },200,11.894,40,690,15,4
+2026-07-14T12:45:23.923776,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.74,8,400,2,1
+2026-07-14T13:05:23.870091,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.048,17,805,5,5
+2026-07-14T13:05:30.879788,mutation,,{ orders { id total status items { product_id quantity } } },200,22.006,24,820,5,3
+2026-07-14T12:21:43.284754,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.619,32,2295,15,7
+2026-07-14T12:29:59.414758,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.705,10,736,4,4
+2026-07-14T12:10:48.806332,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,40.605,187,2760,23,4
+2026-07-14T12:28:30.101797,mutation,,{ orders { id total status items { product_id quantity } } },200,36.457,160,1496,22,8
+2026-07-14T12:16:59.857493,query,,{ orders { id total status items { product_id quantity } } },200,8.874,32,1808,16,7
+2026-07-14T12:30:46.128697,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.102,25,1179,9,5
+2026-07-14T12:37:11.802115,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.903,4,138,1,1
+2026-07-14T13:02:58.832085,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,13.288,60,660,22,5
+2026-07-14T12:09:31.845630,subscription,,{ products { id name price inStock } },200,49.46,183,1134,18,5
+2026-07-14T12:24:24.094869,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.612,5,100,2,2
+2026-07-14T12:14:08.531060,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.902,51,3610,19,6
+2026-07-14T12:50:19.599924,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.716,40,1656,18,7
+2026-07-14T13:05:02.639614,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.185,38,2414,17,5
+2026-07-14T12:41:44.988920,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,17.003,37,2123,11,5
+2026-07-14T12:24:53.972003,query,,{ orders { id total status items { product_id quantity } } },200,7.164,15,1760,10,4
+2026-07-14T12:52:27.035645,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.906,42,1479,17,5
+2026-07-14T12:44:39.191262,query,,{ orders { id total status items { product_id quantity } } },200,9.31,36,2227,17,8
+2026-07-14T12:11:09.006042,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,18.208,63,1392,16,2
+2026-07-14T13:03:21.710590,query,,{ products { id name price inStock } },200,12.307,6,372,2,2
+2026-07-14T12:58:46.945460,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.824,46,1840,23,5
+2026-07-14T13:00:09.134358,query,,{ orders { id total status items { product_id quantity } } },200,9.369,51,2975,25,6
+2026-07-14T13:06:57.820062,query,,{ products { id name price inStock } },200,11.482,7,402,3,2
+2026-07-14T12:40:32.515219,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.646,42,3401,19,1
+2026-07-14T12:41:09.755086,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.181,47,2944,23,5
+2026-07-14T12:47:50.008206,query,,{ orders { id total status items { product_id quantity } } },200,12.283,46,3648,19,8
+2026-07-14T13:07:38.168702,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.709,13,728,7,2
+2026-07-14T12:28:16.340471,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,22.108,68,1695,15,8
+2026-07-14T12:55:19.739050,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.796,13,498,6,6
+2026-07-14T12:48:05.335086,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.181,17,595,7,5
+2026-07-14T13:06:48.000335,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.257,22,1287,9,5
+2026-07-14T12:23:20.356664,query,,{ products { id name price inStock } },200,11.098,38,357,17,1
+2026-07-14T13:02:22.473802,query,,{ orders { id total status items { product_id quantity } } },200,10.007,4,184,2,2
+2026-07-14T12:24:50.904430,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.844,24,2178,11,7
+2026-07-14T12:13:16.500890,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.495,28,1752,12,4
+2026-07-14T12:55:14.374815,query,,{ orders { id total status items { product_id quantity } } },200,7.205,30,1242,18,4
+2026-07-14T12:41:15.633366,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.71,60,3750,25,1
+2026-07-14T12:30:18.481366,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,6.329,28,2112,22,1
+2026-07-14T12:12:57.946623,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.815,40,2461,23,3
+2026-07-14T12:46:31.627698,query,,{ products { id name price inStock } },200,10.131,11,192,3,2
+2026-07-14T12:13:30.774941,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.999,51,3740,20,1
+2026-07-14T12:41:34.314181,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,24.566,92,2952,18,2
+2026-07-14T12:21:42.961450,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,46.597,67,203,7,7
+2026-07-14T12:59:24.603701,query,,{ products { id name price inStock } },200,10.69,44,1824,19,4
+2026-07-14T13:00:19.335074,query,,{ products { id name price inStock } },200,9.261,24,341,11,8
+2026-07-14T12:24:30.985171,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.581,15,762,6,4
+2026-07-14T12:19:42.970512,mutation,,{ orders { id total status items { product_id quantity } } },200,42.916,147,1377,17,4
+2026-07-14T12:30:40.288986,mutation,,{ products { id name price inStock } },200,31.23,122,2147,19,7
+2026-07-14T12:45:12.377657,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.631,58,3816,24,2
+2026-07-14T12:23:47.740663,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},400,9.341,41,1880,20,8
+2026-07-14T12:20:22.852981,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.117,3,177,1,1
+2026-07-14T12:36:46.222011,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.297,25,1672,11,7
+2026-07-14T12:18:49.437731,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.309,15,264,6,1
+2026-07-14T12:15:40.483024,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.343,40,1095,15,6
+2026-07-14T12:57:32.350256,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.691,21,1344,7,4
+2026-07-14T12:15:52.798624,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.218,48,5000,25,5
+2026-07-14T12:48:21.666430,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,34.014,20,258,3,3
+2026-07-14T12:59:38.279319,query,,{ products { id name price inStock } },200,10.121,43,3078,19,7
+2026-07-14T13:02:24.607680,query,,{ products { id name price inStock } },200,10.698,33,2716,14,5
+2026-07-14T12:21:06.378679,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},400,11.126,33,1300,13,3
+2026-07-14T12:20:48.382767,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.4,20,1133,11,1
+2026-07-14T12:59:02.596969,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.37,39,1045,19,7
+2026-07-14T12:30:28.557042,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.462,14,575,5,1
+2026-07-14T13:06:22.711020,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,13.822,13,664,4,2
+2026-07-14T12:21:10.266053,query,,{ orders { id total status items { product_id quantity } } },200,15.413,63,3660,20,7
+2026-07-14T12:30:57.115310,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.604,49,2755,19,3
+2026-07-14T12:53:06.267062,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.435,24,1550,10,4
+2026-07-14T12:48:10.691903,query,,{ orders { id total status items { product_id quantity } } },500,7.755,13,742,7,3
+2026-07-14T12:21:27.919504,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.323,40,2574,18,5
+2026-07-14T12:38:04.969668,query,,{ products { id name price inStock } },200,14.903,29,940,10,3
+2026-07-14T12:59:08.920261,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,48.357,50,250,5,5
+2026-07-14T12:23:55.227453,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.95,44,1460,20,2
+2026-07-14T12:44:50.868829,query,,{ products { id name price inStock } },200,11.713,43,1836,18,5
+2026-07-14T13:05:04.857582,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,40.122,157,2945,19,6
+2026-07-14T12:46:59.575875,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,13.093,13,240,5,4
+2026-07-14T12:23:16.056267,query,,{ orders { id total status items { product_id quantity } } },200,9.19,25,2030,14,7
+2026-07-14T12:49:31.672239,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,13.623,54,1040,20,5
+2026-07-14T12:28:36.262540,query,,{ products { id name price inStock } },200,8.968,44,2975,25,8
+2026-07-14T12:40:03.204250,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.632,28,1080,18,7
+2026-07-14T13:00:08.733394,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.87,42,2280,19,3
+2026-07-14T12:39:25.000575,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,6.856,24,2376,18,6
+2026-07-14T12:52:29.597626,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,42.662,130,930,15,6
+2026-07-14T12:24:41.420297,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},500,7.977,25,1665,15,1
+2026-07-14T12:30:23.140706,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.088,26,585,15,4
+2026-07-14T12:57:50.282962,mutation,,{ products { id name price inStock } },200,31.053,137,2706,22,2
+2026-07-14T12:13:29.110604,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.014,8,708,4,2
+2026-07-14T12:28:58.848941,mutation,,{ products { id name price inStock } },400,51.122,132,455,13,6
+2026-07-14T13:02:26.964526,query,,{ products { id name price inStock } },500,6.769,28,1188,18,4
+2026-07-14T12:11:44.821538,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,32.992,151,4462,23,7
+2026-07-14T12:10:10.944129,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,59.262,297,3750,25,4
+2026-07-14T12:11:45.599545,query,,{ orders { id total status items { product_id quantity } } },200,10.484,10,507,3,3
+2026-07-14T12:24:52.177204,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,31.472,146,1978,23,7
+2026-07-14T12:20:02.028292,query,,{ products { id name price inStock } },200,11.576,57,1800,25,4
+2026-07-14T12:12:08.932012,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,27.323,121,3146,22,5
+2026-07-14T12:34:35.405408,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.93,32,2520,15,2
+2026-07-14T12:37:33.117707,query,,{ products { id name price inStock } },200,8.356,34,1260,18,4
+2026-07-14T12:28:19.467732,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.021,23,1260,9,1
+2026-07-14T12:17:23.616627,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.644,36,3230,19,2
+2026-07-14T12:52:57.666679,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.884,43,3132,18,1
+2026-07-14T12:42:39.893657,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.027,28,2520,18,3
+2026-07-14T12:46:30.966801,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.545,25,2955,15,7
+2026-07-14T12:38:34.745897,query,,{ products { id name price inStock } },200,8.695,17,217,7,7
+2026-07-14T12:12:33.208178,query,,{ products { id name price inStock } },200,6.713,14,952,7,6
+2026-07-14T12:20:45.190018,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.837,42,897,23,2
+2026-07-14T12:47:38.810128,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.834,35,2772,22,5
+2026-07-14T12:44:07.234445,query,,{ products { id name price inStock } },200,10.388,44,3900,20,3
+2026-07-14T12:09:29.731013,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.48,24,286,13,5
+2026-07-14T12:27:32.077130,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,18.605,15,236,4,4
+2026-07-14T12:51:29.007745,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,31.558,57,585,9,3
+2026-07-14T12:35:45.167608,mutation,,{ orders { id total status items { product_id quantity } } },200,37.499,92,2328,12,1
+2026-07-14T12:48:08.827048,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,17.372,7,128,2,1
+2026-07-14T13:02:39.364876,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.227,32,2670,15,1
+2026-07-14T12:14:55.546592,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,2.214,1,465,3,1
+2026-07-14T12:22:35.575849,query,,{ orders { id total status items { product_id quantity } } },200,12.898,25,1420,10,8
+2026-07-14T12:55:03.898471,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.437,14,147,7,5
+2026-07-14T12:15:47.334096,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.045,48,2047,23,1
+2026-07-14T12:17:22.171158,query,,{ products { id name price inStock } },200,11.611,58,4600,25,5
+2026-07-14T13:00:18.102231,mutation,,{ products { id name price inStock } },200,31.997,124,2603,19,2
+2026-07-14T12:19:25.075160,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,14.231,38,2132,13,3
+2026-07-14T12:11:26.147425,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,24.248,52,1440,10,4
+2026-07-14T13:05:20.072104,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.705,23,1850,10,2
+2026-07-14T12:43:37.438887,query,,{ orders { id total status items { product_id quantity } } },200,8.552,15,423,9,7
+2026-07-14T12:46:25.976455,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.959,12,724,4,1
+2026-07-14T12:14:26.311975,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.696,19,1592,8,7
+2026-07-14T12:45:22.288132,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.795,7,507,3,2
+2026-07-14T13:04:37.178897,query,,{ orders { id total status items { product_id quantity } } },200,11.644,37,2352,14,3
+2026-07-14T12:54:19.546609,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.137,11,785,5,1
+2026-07-14T12:16:25.038415,query,,{ orders { id total status items { product_id quantity } } },200,6.993,23,391,17,1
+2026-07-14T12:39:17.797694,mutation,,{ products { id name price inStock } },200,29.413,75,624,12,1
+2026-07-14T12:42:27.099566,query,,{ orders { id total status items { product_id quantity } } },200,10.758,54,3864,24,4
+2026-07-14T13:06:19.420686,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},400,10.689,51,1958,22,3
+2026-07-14T12:46:54.021602,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.693,66,1950,25,2
+2026-07-14T13:07:05.315343,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,5.989,30,1600,25,1
+2026-07-14T12:49:27.975561,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.647,5,254,2,1
+2026-07-14T12:49:20.903482,subscription,,{ orders { id total status items { product_id quantity } } },200,59.529,111,936,9,2
+2026-07-14T12:42:23.954187,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.108,19,712,8,8
+2026-07-14T12:26:00.970226,query,,{ products { id name price inStock } },200,9.704,43,1400,20,3
+2026-07-14T12:20:18.080829,query,,{ orders { id total status items { product_id quantity } } },200,8.548,24,1296,12,7
+2026-07-14T12:44:19.625201,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.692,10,384,4,1
+2026-07-14T12:48:54.728917,query,,{ products { id name price inStock } },500,11.059,22,1528,8,7
+2026-07-14T13:08:14.709395,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,57.011,152,533,13,3
+2026-07-14T13:07:35.061285,query,,{ orders { id total status items { product_id quantity } } },200,6.568,12,828,9,5
+2026-07-14T12:25:19.215645,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.677,33,1288,14,5
+2026-07-14T12:57:47.808306,query,,{ products { id name price inStock } },200,8.65,43,4344,24,8
+2026-07-14T13:05:03.467292,query,,{ products { id name price inStock } },200,13.134,38,294,14,1
+2026-07-14T12:19:07.922689,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.031,25,2224,16,8
+2026-07-14T13:04:32.909556,mutation,,{ orders { id total status items { product_id quantity } } },200,31.558,141,3674,22,5
+2026-07-14T12:40:59.512773,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.086,19,196,7,4
+2026-07-14T13:05:44.933702,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,13.504,38,2282,14,7
+2026-07-14T12:30:14.145984,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.391,32,3056,16,2
+2026-07-14T12:47:05.852099,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.54,42,3400,17,1
+2026-07-14T12:49:13.235961,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,24.462,117,2784,24,8
+2026-07-14T12:54:14.492393,query,,{ products { id name price inStock } },200,10.96,52,4344,24,1
+2026-07-14T12:27:43.868368,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.074,13,392,4,1
+2026-07-14T12:09:16.034908,mutation,,{ orders { id total status items { product_id quantity } } },200,39.987,146,3384,18,7
+2026-07-14T12:37:46.144894,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.915,53,2975,25,4
+2026-07-14T12:37:20.127197,query,,{ orders { id total status items { product_id quantity } } },200,9.221,35,3021,19,6
+2026-07-14T12:50:11.149570,query,,{ products { id name price inStock } },200,12.968,33,2171,13,1
+2026-07-14T12:45:52.390266,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.104,35,855,19,5
+2026-07-14T12:55:29.347891,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,29.627,82,533,13,8
+2026-07-14T12:29:43.785697,query,,{ products { id name price inStock } },200,9.065,23,1793,11,5
+2026-07-14T12:43:34.499810,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.819,17,160,8,1
+2026-07-14T12:59:51.402782,query,,{ orders { id total status items { product_id quantity } } },200,6.947,22,2720,16,6
+2026-07-14T12:30:48.215060,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.534,45,2900,20,3
+2026-07-14T12:25:32.197878,query,,{ orders { id total status items { product_id quantity } } },200,8.995,19,280,10,4
+2026-07-14T12:18:35.445958,query,,{ products { id name price inStock } },200,9.002,21,1644,12,6
+2026-07-14T12:27:07.535948,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,6.926,32,660,20,8
+2026-07-14T12:54:57.603227,subscription,,{ orders { id total status items { product_id quantity } } },200,45.554,74,1064,8,6
+2026-07-14T13:01:25.289874,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.432,53,3312,23,3
+2026-07-14T12:26:55.599796,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.02,20,1570,10,5
+2026-07-14T12:32:39.089218,query,,{ orders { id total status items { product_id quantity } } },200,11.571,6,100,1,1
+2026-07-14T13:01:30.013673,query,,{ orders { id total status items { product_id quantity } } },200,6.959,15,1521,9,1
+2026-07-14T12:28:51.214042,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,15.537,48,1652,14,4
+2026-07-14T12:38:17.002331,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.106,14,486,6,1
+2026-07-14T12:23:02.812031,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.212,36,425,17,5
+2026-07-14T12:15:38.246036,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,40.907,196,552,24,3
+2026-07-14T12:27:54.264788,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.943,20,2148,12,2
+2026-07-14T12:30:36.189364,query,,{ products { id name price inStock } },200,9.997,36,1200,16,6
+2026-07-14T13:07:08.220510,mutation,,{ orders { id total status items { product_id quantity } } },200,30.949,51,592,8,8
+2026-07-14T13:08:39.887231,query,,{ products { id name price inStock } },200,11.026,50,693,21,8
+2026-07-14T12:59:41.499280,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.28,23,176,8,1
+2026-07-14T12:46:21.841553,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,30.037,21,543,3,1
+2026-07-14T12:59:17.053780,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,30.014,56,1791,9,2
+2026-07-14T12:24:42.061351,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.159,32,2988,18,3
+2026-07-14T12:30:31.857654,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.457,5,382,2,2
+2026-07-14T12:41:13.328594,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},500,9.015,26,2674,14,1
+2026-07-14T12:41:11.772351,mutation,,{ products { id name price inStock } },200,35.905,101,1302,14,8
+2026-07-14T13:01:50.576034,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.078,48,1104,24,2
+2026-07-14T12:51:59.838698,query,,{ products { id name price inStock } },200,12.778,29,1360,10,1
+2026-07-14T12:20:29.437403,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},500,45.382,158,833,17,8
+2026-07-14T13:08:32.165211,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,45.157,22,284,2,1
+2026-07-14T12:25:03.306110,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.21,24,1320,11,2
+2026-07-14T12:31:51.001464,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.002,3,100,1,1
+2026-07-14T12:37:11.628186,query,,{ products { id name price inStock } },200,6.912,3,125,1,1
+2026-07-14T12:45:14.709475,query,,{ orders { id total status items { product_id quantity } } },200,7.043,18,1053,13,4
+2026-07-14T12:58:25.270135,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.024,20,1920,12,1
+2026-07-14T12:34:06.092021,query,,{ products { id name price inStock } },500,14.799,9,278,2,1
+2026-07-14T12:33:33.736364,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.254,29,308,11,8
+2026-07-14T13:08:33.057556,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,45.168,202,2684,22,8
+2026-07-14T12:37:17.423609,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.504,35,966,21,2
+2026-07-14T12:11:51.898784,query,,{ orders { id total status items { product_id quantity } } },200,8.396,22,1892,11,5
+2026-07-14T13:01:47.550948,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,28.193,13,114,2,1
+2026-07-14T12:30:19.958337,query,,{ products { id name price inStock } },200,15.47,32,1150,10,5
+2026-07-14T12:22:51.757356,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.225,19,273,7,5
+2026-07-14T12:23:32.154595,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.576,44,2090,22,2
+2026-07-14T12:18:02.467779,mutation,,{ products { id name price inStock } },200,34.0,66,1026,9,8
+2026-07-14T12:10:45.616247,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.382,28,1456,16,1
+2026-07-14T12:59:57.743782,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.812,20,592,8,5
+2026-07-14T13:03:13.659135,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.611,4,298,2,2
+2026-07-14T12:51:00.813145,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.141,42,3114,18,7
+2026-07-14T12:11:44.101962,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.995,8,399,3,2
+2026-07-14T12:29:47.018380,query,,{ products { id name price inStock } },200,11.157,54,4632,24,6
+2026-07-14T12:29:14.472253,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,28.237,88,1425,15,1
+2026-07-14T12:22:51.751111,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.711,47,2400,24,5
+2026-07-14T12:42:56.503329,query,,{ orders { id total status items { product_id quantity } } },200,9.724,25,2509,13,1
+2026-07-14T12:15:54.473020,query,,{ products { id name price inStock } },200,10.618,10,308,4,4
+2026-07-14T12:58:49.747628,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.775,27,768,12,6
+2026-07-14T12:10:14.817324,query,,{ products { id name price inStock } },200,10.606,14,115,5,3
+2026-07-14T12:55:14.036972,mutation,,{ products { id name price inStock } },200,29.538,146,2112,24,2
+2026-07-14T13:07:53.491466,query,,{ orders { id total status items { product_id quantity } } },200,8.764,15,488,8,3
+2026-07-14T12:53:15.786438,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.245,8,153,3,1
+2026-07-14T12:49:58.417021,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,51.227,249,1800,24,7
+2026-07-14T12:21:13.448368,query,,{ products { id name price inStock } },200,10.708,53,3473,23,5
+2026-07-14T12:18:28.993849,query,,{ products { id name price inStock } },200,10.822,29,2366,13,3
+2026-07-14T12:50:44.678996,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,6.859,10,925,5,2
+2026-07-14T12:34:23.478530,query,,{ orders { id total status items { product_id quantity } } },200,7.806,36,3276,21,8
+2026-07-14T12:29:26.816953,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.825,52,888,24,4
+2026-07-14T13:06:38.693120,query,,{ products { id name price inStock } },200,9.505,48,1196,23,1
+2026-07-14T12:28:26.496830,query,,{ products { id name price inStock } },200,8.558,32,988,19,3
+2026-07-14T12:58:02.670281,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,23.699,105,2596,22,2
+2026-07-14T12:52:48.420294,mutation,,{ orders { id total status items { product_id quantity } } },200,27.513,36,762,6,6
+2026-07-14T12:31:49.980635,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.608,8,100,2,1
+2026-07-14T12:58:01.854646,query,,{ products { id name price inStock } },200,11.533,8,128,2,1
+2026-07-14T12:36:51.560318,query,,{ products { id name price inStock } },200,13.371,8,396,3,1
+2026-07-14T12:40:33.253071,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,13.017,32,1496,11,2
+2026-07-14T12:41:39.220707,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,54.045,108,280,10,6
+2026-07-14T12:54:00.955519,query,,{ products { id name price inStock } },200,6.048,7,282,6,6
+2026-07-14T13:07:10.641509,query,,{ orders { id total status items { product_id quantity } } },200,8.184,36,3382,19,7
+2026-07-14T12:52:55.180373,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.738,6,504,3,1
+2026-07-14T13:07:50.513026,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.277,24,462,11,7
+2026-07-14T12:30:08.335793,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,33.725,84,2316,12,5
+2026-07-14T12:52:39.015703,query,,{ orders { id total status items { product_id quantity } } },200,11.71,29,1092,12,3
+2026-07-14T12:24:19.507829,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.376,4,100,1,1
+2026-07-14T12:11:50.211121,query,,{ orders { id total status items { product_id quantity } } },200,5.89,27,640,20,5
+2026-07-14T12:44:37.178152,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.991,13,1152,8,3
+2026-07-14T12:52:18.019297,query,,{ products { id name price inStock } },200,10.681,36,2595,15,1
+2026-07-14T12:17:46.331993,mutation,,{ products { id name price inStock } },200,29.684,36,858,6,1
+2026-07-14T12:23:35.511978,query,,{ orders { id total status items { product_id quantity } } },200,10.254,38,418,19,8
+2026-07-14T12:48:41.018482,query,,{ products { id name price inStock } },200,7.955,42,4075,25,2
+2026-07-14T12:15:08.114544,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,31.833,48,931,7,1
+2026-07-14T12:15:36.567536,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.265,31,1368,18,4
+2026-07-14T12:54:27.080722,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,61.454,295,1752,24,1
+2026-07-14T12:41:54.550919,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.821,37,765,17,2
+2026-07-14T12:44:58.277229,mutation,,{ orders { id total status items { product_id quantity } } },200,31.465,139,3102,22,5
+2026-07-14T12:56:16.225906,query,,{ products { id name price inStock } },200,9.191,39,1470,21,7
+2026-07-14T13:05:20.325493,query,,{ products { id name price inStock } },200,9.8,25,495,11,8
+2026-07-14T12:25:28.948327,query,,{ products { id name price inStock } },200,10.668,7,100,1,1
+2026-07-14T12:12:17.304394,query,,{ products { id name price inStock } },200,8.862,37,2840,20,7
+2026-07-14T12:26:10.116948,query,,{ orders { id total status items { product_id quantity } } },200,13.251,11,600,3,2
+2026-07-14T13:02:44.600396,query,,{ products { id name price inStock } },500,10.719,20,864,8,1
+2026-07-14T12:47:29.682902,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.35,12,1071,7,1
+2026-07-14T12:50:47.853560,query,,{ products { id name price inStock } },200,9.442,20,1694,11,7
+2026-07-14T12:33:03.381273,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.076,20,864,9,7
+2026-07-14T12:41:02.895680,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.395,45,3258,18,4
+2026-07-14T12:30:20.441336,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.141,20,315,9,7
+2026-07-14T12:37:16.167243,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.787,39,1365,21,4
+2026-07-14T12:28:04.739592,mutation,,{ orders { id total status items { product_id quantity } } },200,24.796,32,1020,6,6
+2026-07-14T12:28:19.121734,mutation,,{ orders { id total status items { product_id quantity } } },200,23.16,72,1845,15,3
+2026-07-14T13:00:47.811997,query,,{ products { id name price inStock } },200,9.768,14,833,7,5
+2026-07-14T12:53:52.300332,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,35.682,51,182,7,4
+2026-07-14T13:00:55.442578,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.176,50,3990,21,8
+2026-07-14T12:59:45.510144,query,,{ orders { id total status items { product_id quantity } } },200,14.701,49,768,16,2
+2026-07-14T12:50:09.309976,query,,{ orders { id total status items { product_id quantity } } },200,13.376,53,1235,19,2
+2026-07-14T12:15:56.586590,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.27,58,3700,25,5
+2026-07-14T12:53:53.250536,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,6.994,33,987,21,8
+2026-07-14T12:46:28.636828,query,,{ orders { id total status items { product_id quantity } } },500,8.442,24,1792,14,3
+2026-07-14T12:11:28.466390,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.983,11,660,5,3
+2026-07-14T12:29:35.310450,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.565,25,2353,13,7
+2026-07-14T12:45:44.467471,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.596,51,1104,24,2
+2026-07-14T12:26:14.710450,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.147,44,984,24,5
+2026-07-14T12:24:02.460946,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.373,6,316,2,1
+2026-07-14T12:28:56.883658,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.843,46,600,25,3
+2026-07-14T13:03:53.359269,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.332,5,148,2,2
+2026-07-14T12:14:38.472873,query,,{ products { id name price inStock } },200,9.313,43,3312,23,3
+2026-07-14T12:36:43.573981,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.368,42,3456,18,8
+2026-07-14T12:23:23.743894,query,,{ products { id name price inStock } },200,6.885,18,407,11,7
+2026-07-14T12:53:53.759091,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.429,9,366,3,2
+2026-07-14T12:32:32.438131,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.769,9,100,3,2
+2026-07-14T12:10:06.879639,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.168,25,1000,10,1
+2026-07-14T13:08:45.125534,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.165,41,2000,16,2
+2026-07-14T12:59:39.836795,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.033,9,632,4,3
+2026-07-14T12:41:50.324868,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.862,4,328,2,1
+2026-07-14T12:09:06.387672,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,28.426,136,1488,24,7
+2026-07-14T12:19:26.374612,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.973,60,4080,24,3
+2026-07-14T12:24:47.742482,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,6.699,6,450,3,1
+2026-07-14T12:11:48.868502,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.941,40,4117,23,8
+2026-07-14T12:30:23.702723,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.044,22,1287,11,4
+2026-07-14T12:22:29.803216,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.99,24,598,13,8
+2026-07-14T12:58:47.173696,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.893,24,2388,12,3
+2026-07-14T12:56:09.933855,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.246,16,1182,6,2
+2026-07-14T12:10:06.872247,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.374,13,680,5,5
+2026-07-14T12:52:28.212388,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.623,14,742,7,7
+2026-07-14T12:39:12.467752,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,13.135,36,2030,14,6
+2026-07-14T12:35:37.406065,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.246,24,2189,11,1
+2026-07-14T12:09:49.633554,query,,{ orders { id total status items { product_id quantity } } },200,9.927,25,1265,11,8
+2026-07-14T12:45:31.357061,mutation,,{ orders { id total status items { product_id quantity } } },200,26.566,107,3660,20,5
+2026-07-14T12:19:36.690142,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,29.125,140,4344,24,3
+2026-07-14T12:45:50.475349,mutation,,{ products { id name price inStock } },200,35.187,178,4550,25,2
+2026-07-14T12:31:01.496573,query,,{ orders { id total status items { product_id quantity } } },200,7.091,7,756,4,4
+2026-07-14T12:42:12.410959,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,31.973,54,584,8,1
+2026-07-14T13:02:51.047961,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.205,11,236,4,1
+2026-07-14T12:33:30.128317,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.326,18,1078,7,6
+2026-07-14T12:17:01.172927,mutation,,{ products { id name price inStock } },200,30.583,39,138,6,4
+2026-07-14T12:55:05.500938,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,4.641,20,3192,19,2
+2026-07-14T12:15:11.224646,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.701,4,143,1,1
+2026-07-14T12:31:52.053599,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.303,14,615,5,5
+2026-07-14T12:13:26.444658,mutation,,{ orders { id total status items { product_id quantity } } },200,25.347,8,100,1,1
+2026-07-14T12:39:45.258683,query,,{ products { id name price inStock } },200,10.015,17,732,6,5
+2026-07-14T12:25:20.138666,mutation,,{ products { id name price inStock } },200,32.639,58,1233,9,6
+2026-07-14T13:08:08.175594,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.062,33,1872,18,7
+2026-07-14T12:47:00.441685,mutation,,{ products { id name price inStock } },200,32.206,150,3105,23,8
+2026-07-14T12:28:21.936623,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.873,9,1068,6,1
+2026-07-14T12:53:04.407554,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,63.447,195,2985,15,8
+2026-07-14T12:39:41.079324,subscription,,{ orders { id total status items { product_id quantity } } },200,40.774,10,100,1,1
+2026-07-14T12:48:54.419109,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,33.589,129,2394,19,4
+2026-07-14T12:10:27.437624,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.589,9,286,2,2
+2026-07-14T12:45:39.948932,subscription,,{ products { id name price inStock } },200,50.288,132,715,13,3
+2026-07-14T12:58:46.114805,query,,{ orders { id total status items { product_id quantity } } },200,10.77,21,1610,10,1
+2026-07-14T12:50:19.618416,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.678,23,1221,11,2
+2026-07-14T12:10:51.457357,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,6.635,18,1595,11,3
+2026-07-14T12:34:27.998149,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.65,25,784,14,1
+2026-07-14T12:53:56.851346,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.518,34,2170,14,4
+2026-07-14T12:36:28.632186,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.126,24,963,9,2
+2026-07-14T12:25:40.789327,query,,{ orders { id total status items { product_id quantity } } },200,11.922,21,666,9,5
+2026-07-14T12:28:05.374556,query,,{ products { id name price inStock } },200,10.306,27,2002,13,2
+2026-07-14T12:45:58.479727,query,,{ orders { id total status items { product_id quantity } } },200,10.175,14,395,5,5
+2026-07-14T12:20:37.051130,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,13.709,30,1639,11,8
+2026-07-14T12:49:12.455651,query,,{ orders { id total status items { product_id quantity } } },200,9.209,34,3002,19,2
+2026-07-14T12:35:57.416928,query,,{ products { id name price inStock } },200,10.807,24,504,9,4
+2026-07-14T12:17:59.372671,query,,{ products { id name price inStock } },200,10.718,12,510,5,4
+2026-07-14T12:52:03.986591,query,,{ products { id name price inStock } },200,9.785,2,100,1,1
+2026-07-14T13:08:27.439703,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.819,9,252,3,2
+2026-07-14T12:16:17.591310,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.052,15,1088,8,2
+2026-07-14T12:21:48.043084,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,32.212,15,228,2,1
+2026-07-14T12:23:39.842215,subscription,,{ products { id name price inStock } },200,49.727,130,2392,13,8
+2026-07-14T13:04:46.165399,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.356,36,880,16,8
+2026-07-14T12:54:32.652738,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.689,14,917,7,7
+2026-07-14T12:17:13.478078,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.81,51,2794,22,5
+2026-07-14T12:32:50.061069,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.09,41,3258,18,6
+2026-07-14T13:06:47.668298,query,,{ orders { id total status items { product_id quantity } } },200,13.373,28,243,9,7
+2026-07-14T13:00:17.871856,subscription,,{ orders { id total status items { product_id quantity } } },200,49.095,49,150,5,2
+2026-07-14T12:40:39.817249,query,,{ orders { id total status items { product_id quantity } } },200,6.084,7,1068,6,5
+2026-07-14T12:12:18.295188,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.794,43,2346,23,8
+2026-07-14T12:28:35.714134,query,,{ orders { id total status items { product_id quantity } } },200,11.162,38,1258,17,1
+2026-07-14T12:55:33.139108,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,22.023,31,1092,7,3
+2026-07-14T12:35:06.142128,mutation,,{ products { id name price inStock } },200,32.605,58,954,9,5
+2026-07-14T12:44:16.544258,query,,{ products { id name price inStock } },200,10.876,40,2934,18,6
+2026-07-14T12:33:01.111401,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.685,42,722,19,2
+2026-07-14T12:26:04.586412,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.753,9,100,4,2
+2026-07-14T12:56:01.374899,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.402,39,3480,20,1
+2026-07-14T13:07:36.886140,query,,{ orders { id total status items { product_id quantity } } },200,9.855,11,870,5,4
+2026-07-14T12:32:47.213135,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,33.776,124,468,18,7
+2026-07-14T12:29:30.645642,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.466,31,3620,20,8
+2026-07-14T12:50:32.808914,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.359,13,376,4,2
+2026-07-14T12:13:21.582317,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.366,23,1638,9,3
+2026-07-14T12:10:26.017044,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,30.881,102,1744,16,1
+2026-07-14T12:48:22.032478,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,13.463,71,4325,25,6
+2026-07-14T12:14:09.949249,mutation,,{ products { id name price inStock } },200,30.657,53,192,8,6
+2026-07-14T12:19:20.484244,query,,{ orders { id total status items { product_id quantity } } },200,11.781,8,483,3,2
+2026-07-14T12:36:29.577250,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.734,37,4117,23,1
+2026-07-14T12:45:17.587091,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.85,28,3060,17,8
+2026-07-14T12:54:54.489161,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.431,37,3240,20,3
+2026-07-14T12:40:52.299688,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.211,37,2265,15,2
+2026-07-14T12:51:26.473376,query,,{ products { id name price inStock } },200,10.291,24,561,11,8
+2026-07-14T12:31:59.234040,query,,{ products { id name price inStock } },200,11.706,16,1386,7,4
+2026-07-14T12:51:59.975884,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,14.704,49,1425,15,4
+2026-07-14T12:48:49.469532,query,,{ products { id name price inStock } },200,11.916,58,3816,24,5
+2026-07-14T12:24:49.554582,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.421,53,3280,20,4
+2026-07-14T12:26:12.459066,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},400,11.052,56,3625,25,2
+2026-07-14T13:07:07.159625,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.593,40,1003,17,7
+2026-07-14T12:48:24.115002,query,,{ orders { id total status items { product_id quantity } } },200,10.672,22,990,10,6
+2026-07-14T12:36:22.253836,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.384,8,540,4,1
+2026-07-14T12:45:00.889997,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.894,28,1738,11,7
+2026-07-14T12:42:43.718431,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.165,20,984,12,4
+2026-07-14T12:30:53.685381,query,,{ orders { id total status items { product_id quantity } } },200,8.879,12,905,5,4
+2026-07-14T12:12:18.851243,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,27.023,28,845,5,4
+2026-07-14T12:30:02.225794,query,,{ orders { id total status items { product_id quantity } } },200,8.716,39,1560,20,8
+2026-07-14T12:26:39.806566,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.785,10,420,5,1
+2026-07-14T12:26:58.457982,mutation,,{ orders { id total status items { product_id quantity } } },200,37.628,19,400,2,2
+2026-07-14T12:29:56.434871,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.659,28,2758,14,7
+2026-07-14T13:05:32.566765,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.411,18,1386,7,6
+2026-07-14T12:28:33.899548,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.471,27,1212,12,1
+2026-07-14T13:01:22.798032,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.069,5,100,1,1
+2026-07-14T12:53:30.810087,query,,{ orders { id total status items { product_id quantity } } },200,9.22,9,450,3,2
+2026-07-14T12:11:50.349921,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.554,6,486,3,1
+2026-07-14T12:50:12.276897,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,13.109,20,776,8,8
+2026-07-14T12:45:45.849256,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.435,26,1356,12,3
+2026-07-14T12:10:16.496006,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.833,14,135,5,3
+2026-07-14T12:49:15.958629,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.917,14,822,6,1
+2026-07-14T12:09:28.242292,mutation,,{ products { id name price inStock } },200,37.603,60,1304,8,3
+2026-07-14T13:01:37.651191,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.895,37,1554,21,2
+2026-07-14T12:32:29.222722,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.809,54,4775,25,7
+2026-07-14T12:15:19.029536,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,14.647,26,1008,9,2
+2026-07-14T12:32:37.369778,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},400,12.515,55,2394,21,3
+2026-07-14T12:53:28.219638,query,,{ products { id name price inStock } },200,9.135,18,1700,10,1
+2026-07-14T13:04:04.590681,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.372,8,314,2,2
+2026-07-14T13:07:32.662320,query,,{ products { id name price inStock } },200,9.373,17,1248,8,2
+2026-07-14T12:14:19.218761,query,,{ orders { id total status items { product_id quantity } } },200,7.426,8,930,6,5
+2026-07-14T12:29:58.829557,query,,{ products { id name price inStock } },200,8.185,22,1364,11,8
+2026-07-14T12:36:24.705570,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.182,15,756,7,5
+2026-07-14T12:22:30.452402,query,,{ orders { id total status items { product_id quantity } } },200,3.772,12,696,12,4
+2026-07-14T12:34:13.992518,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.076,12,308,7,3
+2026-07-14T12:27:01.256617,query,,{ products { id name price inStock } },200,6.982,10,492,6,3
+2026-07-14T12:36:50.574162,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.489,43,551,19,6
+2026-07-14T12:09:07.582658,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,52.263,75,952,7,4
+2026-07-14T12:25:03.254626,query,,{ orders { id total status items { product_id quantity } } },200,7.093,2,358,2,1
+2026-07-14T12:58:03.536306,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},400,24.62,48,1197,9,8
+2026-07-14T12:41:49.221167,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.061,9,192,3,3
+2026-07-14T12:26:16.597415,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.923,31,948,12,3
+2026-07-14T12:18:37.093092,query,,{ orders { id total status items { product_id quantity } } },200,13.061,56,2560,20,5
+2026-07-14T12:44:09.494592,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,5.626,29,3013,23,8
+2026-07-14T12:23:18.542983,query,,{ orders { id total status items { product_id quantity } } },200,10.851,5,100,2,1
+2026-07-14T12:13:53.086395,subscription,,{ orders { id total status items { product_id quantity } } },200,56.871,24,214,2,2
+2026-07-14T12:37:42.563646,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,26.435,106,2320,20,5
+2026-07-14T12:36:59.523442,mutation,,{ orders { id total status items { product_id quantity } } },200,34.498,106,3000,15,7
+2026-07-14T12:10:16.823656,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,7.554,34,2926,22,2
+2026-07-14T12:14:31.310664,query,,{ orders { id total status items { product_id quantity } } },200,9.935,51,3288,24,7
+2026-07-14T12:47:37.941240,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.525,36,864,16,4
+2026-07-14T12:15:11.901773,query,,{ orders { id total status items { product_id quantity } } },200,8.285,40,3828,22,1
+2026-07-14T12:57:58.834706,subscription,,{ orders { id total status items { product_id quantity } } },200,61.136,78,1038,6,2
+2026-07-14T12:37:27.500495,query,,{ orders { id total status items { product_id quantity } } },200,13.428,56,2835,21,7
+2026-07-14T12:54:14.733332,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,7.692,42,2650,25,8
+2026-07-14T12:15:09.520900,query,,{ orders { id total status items { product_id quantity } } },200,7.599,36,936,24,7
+2026-07-14T12:32:32.487853,query,,{ products { id name price inStock } },200,10.216,44,2838,22,2
+2026-07-14T12:42:42.699596,query,,{ products { id name price inStock } },200,10.701,13,192,4,3
+2026-07-14T12:41:37.916648,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.513,26,1812,12,5
+2026-07-14T12:35:02.810772,query,,{ orders { id total status items { product_id quantity } } },200,10.371,25,1080,10,7
+2026-07-14T12:31:53.031131,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,53.986,140,936,13,8
+2026-07-14T13:00:39.969658,query,,{ orders { id total status items { product_id quantity } } },200,9.604,19,512,8,4
+2026-07-14T13:01:29.247494,query,,{ products { id name price inStock } },200,8.093,33,738,18,5
+2026-07-14T12:59:43.173533,query,,{ products { id name price inStock } },200,9.536,15,777,7,2
+2026-07-14T12:45:51.571580,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.496,2,100,1,1
+2026-07-14T12:17:43.682574,query,,{ products { id name price inStock } },200,11.478,28,2004,12,7
+2026-07-14T12:24:47.093002,mutation,,{ products { id name price inStock } },200,27.821,96,595,17,6
+2026-07-14T12:50:58.378153,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.811,40,3349,17,8
+2026-07-14T13:05:26.107402,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.496,56,1400,25,7
+2026-07-14T13:08:50.223827,query,,{ orders { id total status items { product_id quantity } } },200,12.291,39,2548,14,6
+2026-07-14T12:36:37.272407,query,,{ products { id name price inStock } },200,10.741,55,3672,24,1
+2026-07-14T12:21:22.208481,query,,{ products { id name price inStock } },200,12.861,20,1376,8,4
+2026-07-14T12:14:39.231487,query,,{ products { id name price inStock } },200,11.389,16,786,6,4
+2026-07-14T12:48:08.286787,query,,{ orders { id total status items { product_id quantity } } },200,11.029,19,264,8,4
+2026-07-14T12:34:56.362241,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.303,48,2247,21,1
+2026-07-14T12:53:57.770848,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,4.458,5,100,3,2
+2026-07-14T12:14:57.710327,query,,{ products { id name price inStock } },200,11.956,23,1323,9,8
+2026-07-14T12:54:10.088180,query,,{ products { id name price inStock } },200,10.069,12,205,5,3
+2026-07-14T12:19:45.191822,query,,{ products { id name price inStock } },200,8.743,19,1700,10,8
+2026-07-14T12:46:47.838874,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.375,19,938,7,5
+2026-07-14T12:58:39.438448,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.617,10,132,3,1
+2026-07-14T12:51:46.023758,query,,{ orders { id total status items { product_id quantity } } },200,11.464,56,2461,23,2
+2026-07-14T12:19:54.472032,query,,{ orders { id total status items { product_id quantity } } },200,11.894,24,1566,9,6
+2026-07-14T13:04:46.024522,query,,{ orders { id total status items { product_id quantity } } },200,10.861,3,146,1,1
+2026-07-14T12:39:53.108051,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,33.435,43,606,6,1
+2026-07-14T13:07:47.397544,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.306,45,851,23,2
+2026-07-14T12:28:41.211746,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.148,21,1820,10,1
+2026-07-14T12:57:53.551602,mutation,,{ products { id name price inStock } },200,29.058,144,3648,24,4
+2026-07-14T12:21:04.720296,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,11.381,38,2480,16,3
+2026-07-14T12:14:05.294101,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},500,33.693,68,1990,10,1
+2026-07-14T12:15:19.892855,subscription,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,57.425,183,2256,16,6
+2026-07-14T12:42:06.751911,query,,{ orders { id total status items { product_id quantity } } },200,9.017,29,1088,16,1
+2026-07-14T13:01:55.674852,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.451,11,357,3,2
+2026-07-14T12:34:48.001018,mutation,,{ products { id name price inStock } },200,24.38,48,1764,9,3
+2026-07-14T12:17:18.755167,query,,{ products { id name price inStock } },200,7.488,24,1395,15,5
+2026-07-14T12:15:43.999809,mutation,,{ products { id name price inStock } },200,33.438,70,900,10,7
+2026-07-14T12:34:08.729988,query,,{ orders { id total status items { product_id quantity } } },200,11.624,16,1050,7,5
+2026-07-14T12:42:46.333552,query,,{ products { id name price inStock } },200,10.667,30,1750,14,3
+2026-07-14T12:10:19.619015,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.798,9,225,5,2
+2026-07-14T12:24:38.614349,query,,{ products { id name price inStock } },200,14.958,17,980,5,5
+2026-07-14T12:23:49.648783,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.468,44,2185,19,5
+2026-07-14T12:56:35.477372,query,,{ orders { id total status items { product_id quantity } } },200,11.669,28,803,11,2
+2026-07-14T12:37:23.265578,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,30.702,30,550,5,1
+2026-07-14T12:13:58.982391,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.221,14,474,6,5
+2026-07-14T12:16:53.815409,query,,{ orders { id total status items { product_id quantity } } },200,8.299,44,1100,25,8
+2026-07-14T12:55:27.330913,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.778,25,624,13,7
+2026-07-14T12:09:06.379236,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,8.843,24,1358,14,2
+2026-07-14T13:02:36.279433,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.191,44,672,24,4
+2026-07-14T13:01:44.437575,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,5.214,23,580,20,5
+2026-07-14T12:47:34.237501,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,30.046,32,870,5,5
+2026-07-14T12:25:11.930174,query,,{ orders { id total status items { product_id quantity } } },200,10.051,13,630,5,3
+2026-07-14T12:57:01.692773,query,,{ products { id name price inStock } },200,10.268,17,707,7,5
+2026-07-14T12:17:10.783941,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.702,9,372,2,1
+2026-07-14T13:00:15.112719,query,,{ orders { id total status items { product_id quantity } } },200,11.791,55,2794,22,5
+2026-07-14T12:19:57.566666,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,11.408,20,405,9,4
+2026-07-14T12:10:46.364805,query,,{ products { id name price inStock } },200,10.088,45,700,20,2
+2026-07-14T12:52:17.099880,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.376,22,1980,12,1
+2026-07-14T12:17:21.232733,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.33,40,2337,19,3
+2026-07-14T12:36:24.786494,mutation,,{ orders { id total status items { product_id quantity } } },200,25.967,114,1743,21,3
+2026-07-14T12:13:35.048516,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.013,7,655,5,5
+2026-07-14T12:57:53.371379,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.835,23,1593,9,7
+2026-07-14T12:26:21.680493,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.705,30,1980,15,7
+2026-07-14T13:07:11.559609,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,43.453,151,2431,17,8
+2026-07-14T13:05:06.174179,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,30.316,19,180,3,1
+2026-07-14T12:12:55.996317,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.883,44,1300,25,4
+2026-07-14T12:09:28.760199,mutation,,{ products { id name price inStock } },200,20.391,11,110,2,1
+2026-07-14T12:13:02.778495,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.427,15,1008,9,6
+2026-07-14T12:18:39.725686,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,30.96,37,1140,6,4
+2026-07-14T12:24:29.606999,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,10.502,41,3600,18,7
+2026-07-14T12:16:22.738151,query,,{ products { id name price inStock } },200,12.833,8,312,2,1
+2026-07-14T12:58:33.481476,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,31.325,90,2744,14,1
+2026-07-14T12:37:51.767839,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.529,31,400,16,3
+2026-07-14T13:03:09.112258,query,,{ products { id name price inStock } },200,12.791,21,1057,7,4
+2026-07-14T12:33:54.690918,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,66.88,58,756,4,1
+2026-07-14T12:43:03.432611,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.844,46,1659,21,3
+2026-07-14T12:15:48.078877,query,,{ orders { id total status items { product_id quantity } } },200,10.425,50,4002,23,8
+2026-07-14T12:27:21.493023,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.356,26,441,9,7
+2026-07-14T13:01:09.836635,subscription,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,57.608,152,507,13,1
+2026-07-14T12:34:10.713944,mutation,,{ orders { id total status items { product_id quantity } } },200,41.851,121,882,14,2
+2026-07-14T12:29:43.385223,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,8.326,42,1152,24,5
+2026-07-14T12:48:56.113753,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,9.988,10,360,4,1
+2026-07-14T13:00:19.311393,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,8.116,7,108,2,1
+2026-07-14T12:41:37.042024,query,,{ products { id name price inStock } },200,12.962,41,704,16,8
+2026-07-14T12:36:00.426776,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.508,9,348,4,4
+2026-07-14T12:16:19.300443,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,35.306,91,455,13,4
+2026-07-14T12:41:42.458011,query,,{ products { id name price inStock } },200,12.117,16,462,7,4
+2026-07-14T12:29:38.131060,query,,{ products { id name price inStock } },200,9.595,45,3818,23,1
+2026-07-14T12:21:03.248898,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,7.871,7,392,4,2
+2026-07-14T12:14:33.849555,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,9.265,30,825,15,4
+2026-07-14T12:48:53.254959,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,28.325,50,816,8,8
+2026-07-14T12:10:52.304767,mutation,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,28.51,94,2992,16,2
+2026-07-14T12:47:42.262933,query,,{ products { id name price inStock } },200,10.496,17,700,7,3
+2026-07-14T12:23:43.047321,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,12.482,23,702,9,4
+2026-07-14T12:30:05.634997,mutation,,{ products { id name price inStock } },200,30.829,63,1850,10,6
+2026-07-14T12:52:34.818408,mutation,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,25.549,5,170,1,1
+2026-07-14T12:33:30.820373,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,9.813,48,3192,24,6
+2026-07-14T12:36:45.731064,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,50.43,85,632,8,5
+2026-07-14T13:05:32.759112,query,,{ orders { id total status items { product_id quantity } } },200,11.411,23,1305,9,3
+2026-07-14T12:11:21.234562,query,,{ orders { id total status items { product_id quantity } } },200,11.798,10,536,4,3
+2026-07-14T12:31:30.131070,mutation,,{ products { id name price inStock } },200,34.103,77,2123,11,4
+2026-07-14T12:35:45.382029,subscription,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,51.786,178,1292,17,2
+2026-07-14T12:13:05.823030,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,13.138,7,540,3,3
+2026-07-14T12:23:07.966650,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,10.75,30,1534,13,1
+2026-07-14T12:26:29.480790,mutation,,{ products { id name price inStock } },200,36.23,15,154,2,1
+2026-07-14T12:48:41.268358,query,Search,query Search($q:String!){ search(q:$q){ __typename ... on Product { id name } }},200,12.139,60,1978,23,6
+2026-07-14T12:39:08.302855,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.765,14,705,5,2
+2026-07-14T12:15:38.623489,query,,{ orders { id total status items { product_id quantity } } },200,11.125,56,3150,25,5
+2026-07-14T12:16:18.542573,query,,{ products { id name price inStock } },200,6.846,35,3565,23,6
+2026-07-14T13:01:50.300699,query,,{ orders { id total status items { product_id quantity } } },200,10.874,52,529,23,5
+2026-07-14T12:45:37.870572,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,6.581,16,1980,11,3
+2026-07-14T12:21:59.812877,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,10.909,55,792,24,6
+2026-07-14T12:34:38.367205,mutation,,{ orders { id total status items { product_id quantity } } },200,38.012,16,100,2,2
+2026-07-14T12:35:48.531396,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,24.48,92,2934,18,1
+2026-07-14T12:52:45.372532,query,GetUser,query GetUser($id:ID!){ user(id:$id){ id name email orders { id total } }},200,5.095,28,2950,25,8
+2026-07-14T12:42:16.561121,mutation,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,30.192,38,738,6,5
+2026-07-14T12:52:39.348439,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,12.644,53,3458,19,6
+2026-07-14T12:52:42.870707,query,CreateOrder,mutation CreateOrder($input: OrderInput!){ createOrder(input:$input){ id status total }},200,11.384,33,1428,14,1

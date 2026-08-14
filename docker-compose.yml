@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    ports:
+      - '8001:8000'
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on: []
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - '9090:9090'
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - '3000:3000'
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+
+  locust:
+    image: locustio/locust
+    volumes:
+      - ./performance_tests:/mnt/locust
+    command: -f /mnt/locust/locust_graphql.py --host http://api:8000
+    ports:
+      - '8089:8089'

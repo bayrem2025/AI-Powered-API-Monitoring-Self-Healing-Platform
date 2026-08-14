@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GraphQL Dashboard — Monitoring Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--surface:#1e293b;--surface2:#334155;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#a78bfa;--blue:#38bdf8;--red:#f87171;--yellow:#fbbf24;--green:#4ade80;--orange:#fb923c}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;min-height:100vh}
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:100}
+nav .brand{font-weight:700;font-size:1.1rem;color:var(--blue)}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:.4rem .75rem;border-radius:6px;transition:all .2s}
+nav a:hover{color:var(--text);background:var(--surface2)}
+nav a.active{color:var(--accent);background:rgba(167,139,250,.1);font-weight:600}
+main{max-width:1400px;margin:0 auto;padding:1.5rem}
+h2{font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem}
+.grid{display:grid;gap:1rem}
+.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.chart-grid{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.kpi-label{font-size:.8rem;color:var(--muted);margin-bottom:.4rem}
+.kpi-value{font-size:1.8rem;font-weight:700;color:var(--text)}
+.kpi-value.loading{color:var(--muted);font-size:1rem;font-weight:400}
+section{margin-bottom:1.5rem}
+.last-updated{font-size:.75rem;color:var(--muted);text-align:right;margin-bottom:.75rem}
+canvas{max-height:260px}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th{color:var(--muted);font-weight:600;text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--border)}
+td{padding:.5rem .75rem;border-bottom:1px solid rgba(51,65,85,.5)}
+tr:last-child td{border-bottom:none}
+tr.anomaly-row{background:rgba(248,113,113,.08)}
+tr.anomaly-row td:first-child{border-left:3px solid var(--red)}
+.badge{display:inline-block;font-size:.7rem;padding:.15rem .45rem;border-radius:20px;font-weight:600}
+.badge-anomaly{background:rgba(248,113,113,.2);color:var(--red)}
+.badge-ok{background:rgba(74,222,128,.2);color:var(--green)}
+.badge-query{background:rgba(56,189,248,.15);color:var(--blue)}
+.badge-mutation{background:rgba(251,146,60,.15);color:var(--orange)}
+.badge-subscription{background:rgba(167,139,250,.15);color:var(--accent)}
+.scroll-table{max-height:300px;overflow-y:auto}
+@media(max-width:768px){.chart-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">⚡ API Monitor</span>
+  <a href="/dashboard">Général</a>
+  <a href="/dashboard/rest">REST</a>
+  <a href="/dashboard/graphql" class="active">GraphQL</a>
+</nav>
+<main>
+  <div class="last-updated">Dernière mise à jour : <span id="last-updated">—</span></div>
+
+  <!-- KPI -->
+  <section>
+    <h2>GraphQL API — Vue d'ensemble</h2>
+    <div class="grid kpi-grid">
+      <div class="card"><div class="kpi-label">Total requêtes</div><div class="kpi-value loading" id="kpi-total">…</div></div>
+      <div class="card"><div class="kpi-label">Latence moy.</div><div class="kpi-value loading" id="kpi-avg">…</div></div>
+      <div class="card"><div class="kpi-label">P95</div><div class="kpi-value loading" id="kpi-p95">…</div></div>
+      <div class="card"><div class="kpi-label">Coût estimé moy.</div><div class="kpi-value loading" id="kpi-cost">…</div></div>
+    </div>
+  </section>
+
+  <!-- Charts -->
+  <section>
+    <div class="grid chart-grid">
+      <div class="card">
+        <h2>Latence par opération dans le temps</h2>
+        <canvas id="chart-latency" aria-label="Latence GraphQL par type d'opération"></canvas>
+      </div>
+      <div class="card">
+        <h2>Score d'anomalie dans le temps</h2>
+        <canvas id="chart-anomaly" aria-label="Score d'anomalie ML GraphQL dans le temps"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operation breakdown -->
+  <section>
+    <div class="grid chart-grid">
+      <div class="card">
+        <h2>Répartition par opération</h2>
+        <table>
+          <thead><tr><th>Opération</th><th>Requêtes</th><th>Latence moy.</th></tr></thead>
+          <tbody id="op-table"><tr><td colspan="3" style="color:var(--muted)">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Prédictions ML — GraphQL</h2>
+        <table>
+          <thead><tr><th>Opération</th><th>Anomalie</th><th>Score</th><th>Latence prédite</th></tr></thead>
+          <tbody id="ml-table"><tr><td colspan="4" style="color:var(--muted)">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent requests -->
+  <section>
+    <div class="card">
+      <h2>25 dernières requêtes GraphQL</h2>
+      <div class="scroll-table">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Opération</th><th>Latence</th><th>Coût estimé</th></tr></thead>
+          <tbody id="req-table"><tr><td colspan="4" style="color:var(--muted)">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const MAX_PTS = 60;
+let mlPredictions = [];
+let anomalyScores = [];
+
+// ── Charts ────────────────────────────────────────────────────────────
+const latencyChart = new Chart(document.getElementById('chart-latency'), {
+  type: 'line',
+  data: { labels: [], datasets: [
+    { label: 'query', data: [], borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,.08)', tension: .4, pointRadius: 2 },
+    { label: 'mutation', data: [], borderColor: '#fb923c', backgroundColor: 'rgba(251,146,60,.08)', tension: .4, pointRadius: 2 },
+    { label: 'subscription', data: [], borderColor: '#a78bfa', backgroundColor: 'rgba(167,139,250,.08)', tension: .4, pointRadius: 2 }
+  ]},
+  options: { responsive: true, plugins: { legend: { labels: { color: '#94a3b8', boxWidth: 12 } } }, scales: {
+    x: { ticks: { color: '#64748b', maxTicksLimit: 8 }, grid: { color: '#1e293b' } },
+    y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+  }}
+});
+
+const anomalyChart = new Chart(document.getElementById('chart-anomaly'), {
+  type: 'line',
+  data: { labels: [], datasets: [
+    { label: 'Anomaly score', data: [], borderColor: '#f87171', backgroundColor: 'rgba(248,113,113,.1)', tension: .4, pointRadius: 2, fill: true }
+  ]},
+  options: { responsive: true, plugins: { legend: { labels: { color: '#94a3b8', boxWidth: 12 } } }, scales: {
+    x: { ticks: { color: '#64748b', maxTicksLimit: 8 }, grid: { color: '#1e293b' } },
+    y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+  }}
+});
+
+function slide(chart, label, ...vals) {
+  if (chart.data.labels.length >= MAX_PTS) { chart.data.labels.shift(); chart.data.datasets.forEach(d => d.data.shift()); }
+  chart.data.labels.push(label);
+  chart.data.datasets.forEach((d, i) => d.data.push(vals[i] ?? null));
+  chart.update('none');
+}
+
+function setKpi(id, val) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = val;
+  el.classList.remove('loading');
+}
+
+function opBadge(op) {
+  const cls = { query: 'badge-query', mutation: 'badge-mutation', subscription: 'badge-subscription' };
+  return `<span class="badge ${cls[op] || 'badge-ok'}">${op}</span>`;
+}
+
+async function fetchMLPredictions(recent) {
+  if (!recent || recent.length === 0) return;
+  const sample = recent.slice(-8);
+  const preds = [];
+  for (const row of sample) {
+    try {
+      const op = row.operation || 'query';
+      const opCode = { query: 0, mutation: 1, subscription: 2 }[op] || 0;
+      const r = await fetch('/ml/infer/graphql', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          estimated_cost: row.estimated_cost || 0,
+          response_size_bytes: 0,
+          field_count: 0,
+          operation: op
+        })
+      });
+      if (r.ok) {
+        const d = await r.json();
+        preds.push({ ...d, operation: op, ts: row.timestamp });
+        // Push anomaly score to chart
+        if (d.anomaly_score != null) {
+          const now = new Date().toLocaleTimeString();
+          slide(anomalyChart, now, d.anomaly_score);
+        }
+      }
+    } catch (e) { /* skip */ }
+  }
+  mlPredictions = preds;
+  renderMLTable();
+}
+
+function renderMLTable() {
+  const tb = document.getElementById('ml-table');
+  if (mlPredictions.length === 0) { tb.innerHTML = '<tr><td colspan="4" style="color:var(--muted)">Aucune donnée ML</td></tr>'; return; }
+  tb.innerHTML = mlPredictions.map(p => {
+    const isAnom = p.is_anomaly === 1;
+    const anomBadge = isAnom ? '<span class="badge badge-anomaly">ANOMALIE</span>' : '<span class="badge badge-ok">Normal</span>';
+    const score = p.anomaly_score != null ? p.anomaly_score.toFixed(4) : '—';
+    const lat = p.predicted_latency_ms != null ? p.predicted_latency_ms.toFixed(1) + ' ms' : '—';
+    return `<tr class="${isAnom ? 'anomaly-row' : ''}"><td>${opBadge(p.operation || 'query')}</td><td>${anomBadge}</td><td>${score}</td><td>${lat}</td></tr>`;
+  }).join('');
+}
+
+async function refresh() {
+  try {
+    const r = await fetch('/metrics/graphql');
+    if (!r.ok) return;
+    const data = await r.json();
+
+    setKpi('kpi-total', data.total ?? 0);
+    setKpi('kpi-avg', (data.avg_latency_ms ?? 0) + ' ms');
+    setKpi('kpi-p95', (data.p95_latency_ms ?? 0) + ' ms');
+    setKpi('kpi-cost', data.estimated_cost_avg ?? 0);
+
+    // Operation breakdown table
+    const byOp = data.by_operation || {};
+    const opTb = document.getElementById('op-table');
+    // Compute avg latency per op from recent
+    const recent = data.recent || [];
+
+    const opStats = {};
+    recent.forEach(row => {
+      const op = row.operation || 'unknown';
+      if (!opStats[op]) opStats[op] = { count: 0, lats: [] };
+      opStats[op].count++;
+      opStats[op].lats.push(row.latency_ms || 0);
+    });
+
+    opTb.innerHTML = Object.entries(byOp).map(([op, cnt]) => {
+      const st = opStats[op];
+      const avg = st && st.lats.length ? (st.lats.reduce((a, b) => a + b, 0) / st.lats.length).toFixed(1) : '—';
+      return `<tr><td>${opBadge(op)}</td><td>${cnt}</td><td>${avg !== '—' ? avg + ' ms' : '—'}</td></tr>`;
+    }).join('') || '<tr><td colspan="3" style="color:var(--muted)">Aucune donnée</td></tr>';
+
+    // Latency chart by op
+    const now = new Date().toLocaleTimeString();
+    const opLatencies = { query: null, mutation: null, subscription: null };
+    recent.forEach(r => {
+      const op = r.operation || 'query';
+      if (op in opLatencies) {
+        opLatencies[op] = opLatencies[op] !== null ? (opLatencies[op] + r.latency_ms) / 2 : r.latency_ms;
+      }
+    });
+    slide(latencyChart, now, opLatencies.query, opLatencies.mutation, opLatencies.subscription);
+
+    // Recent requests table
+    const reqTb = document.getElementById('req-table');
+    reqTb.innerHTML = [...recent].reverse().slice(0, 25).map(row => {
+      return `<tr><td>${row.timestamp ? new Date(row.timestamp).toLocaleTimeString() : '—'}</td><td>${opBadge(row.operation || 'query')}</td><td>${(row.latency_ms || 0).toFixed(2)} ms</td><td>${row.estimated_cost || 0}</td></tr>`;
+    }).join('') || '<tr><td colspan="4" style="color:var(--muted)">Aucune donnée</td></tr>';
+
+    document.getElementById('last-updated').textContent = new Date().toLocaleTimeString();
+
+    if (recent.length > 0) fetchMLPredictions(recent.slice(-5));
+
+  } catch (e) { console.warn('GraphQL refresh error', e); }
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

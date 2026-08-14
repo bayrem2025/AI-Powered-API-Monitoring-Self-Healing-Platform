@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>REST Dashboard — Monitoring Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--surface:#1e293b;--surface2:#334155;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#4ade80;--blue:#38bdf8;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;min-height:100vh}
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:100}
+nav .brand{font-weight:700;font-size:1.1rem;color:var(--blue)}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:.4rem .75rem;border-radius:6px;transition:all .2s}
+nav a:hover{color:var(--text);background:var(--surface2)}
+nav a.active{color:var(--accent);background:rgba(74,222,128,.1);font-weight:600}
+main{max-width:1400px;margin:0 auto;padding:1.5rem}
+h2{font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem}
+.grid{display:grid;gap:1rem}
+.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.chart-grid{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.kpi-label{font-size:.8rem;color:var(--muted);margin-bottom:.4rem}
+.kpi-value{font-size:1.8rem;font-weight:700;color:var(--text)}
+.kpi-value.loading{color:var(--muted);font-size:1rem;font-weight:400}
+section{margin-bottom:1.5rem}
+.last-updated{font-size:.75rem;color:var(--muted);text-align:right;margin-bottom:.75rem}
+canvas{max-height:260px}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th{color:var(--muted);font-weight:600;text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--border)}
+td{padding:.5rem .75rem;border-bottom:1px solid rgba(51,65,85,.5)}
+tr:last-child td{border-bottom:none}
+tr.anomaly-row{background:rgba(248,113,113,.08)}
+tr.anomaly-row td:first-child{border-left:3px solid var(--red)}
+.badge{display:inline-block;font-size:.7rem;padding:.15rem .45rem;border-radius:20px;font-weight:600}
+.badge-anomaly{background:rgba(248,113,113,.2);color:var(--red)}
+.badge-warn{background:rgba(251,191,36,.2);color:var(--yellow)}
+.badge-ok{background:rgba(74,222,128,.2);color:var(--accent)}
+.tag-200{color:var(--accent)}.tag-4xx{color:var(--yellow)}.tag-5xx{color:var(--red)}
+.scroll-table{max-height:300px;overflow-y:auto}
+@media(max-width:768px){.chart-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">⚡ API Monitor</span>
+  <a href="/dashboard">Général</a>
+  <a href="/dashboard/rest" class="active">REST</a>
+  <a href="/dashboard/graphql">GraphQL</a>
+</nav>
+<main>
+  <div class="last-updated">Dernière mise à jour : <span id="last-updated">—</span></div>
+
+  <!-- KPI -->
+  <section>
+    <h2>REST API — Vue d'ensemble</h2>
+    <div class="grid kpi-grid">
+      <div class="card"><div class="kpi-label">Total requêtes</div><div class="kpi-value loading" id="kpi-total">…</div></div>
+      <div class="card"><div class="kpi-label">Taux d'erreur</div><div class="kpi-value loading" id="kpi-error">…</div></div>
+      <div class="card"><div class="kpi-label">Latence moy.</div><div class="kpi-value loading" id="kpi-avg">…</div></div>
+      <div class="card"><div class="kpi-label">P95</div><div class="kpi-value loading" id="kpi-p95">…</div></div>
+      <div class="card"><div class="kpi-label">Taux de succès</div><div class="kpi-value loading" id="kpi-success">…</div></div>
+    </div>
+  </section>
+
+  <!-- Charts -->
+  <section>
+    <div class="grid chart-grid">
+      <div class="card">
+        <h2>Latence REST dans le temps</h2>
+        <canvas id="chart-latency" aria-label="Latence REST dans le temps"></canvas>
+      </div>
+      <div class="card">
+        <h2>Trafic par endpoint</h2>
+        <canvas id="chart-endpoints" aria-label="Requêtes par endpoint REST"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Per-endpoint breakdown -->
+  <section>
+    <div class="card">
+      <h2>Détail par endpoint</h2>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Requêtes</th><th>Latence moy.</th><th>Taux d'erreur</th><th>Succès</th></tr></thead>
+        <tbody id="endpoint-table"><tr><td colspan="5" style="color:var(--muted)">Chargement…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ML Predictions -->
+  <section>
+    <div class="card">
+      <h2>Prédictions ML — REST (dernières inférences)</h2>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Anomalie</th><th>Latence prédite</th><th>P(succès)</th><th>Statut</th></tr></thead>
+        <tbody id="ml-table"><tr><td colspan="5" style="color:var(--muted)">Chargement…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Recent requests -->
+  <section>
+    <div class="card">
+      <h2>50 dernières requêtes REST</h2>
+      <div class="scroll-table">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Endpoint</th><th>Méthode</th><th>Statut</th><th>Latence</th></tr></thead>
+          <tbody id="req-table"><tr><td colspan="5" style="color:var(--muted)">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const MAX_PTS = 60;
+let mlPredictions = [];
+
+const latencyChart = new Chart(document.getElementById('chart-latency'), {
+  type: 'line',
+  data: { labels: [], datasets: [
+    { label: 'Moy (ms)', data: [], borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,.1)', tension: .4, pointRadius: 2, fill: true },
+    { label: 'P95 (ms)', data: [], borderColor: '#fbbf24', tension: .4, pointRadius: 2, borderDash: [4,4] }
+  ]},
+  options: { responsive: true, plugins: { legend: { labels: { color: '#94a3b8', boxWidth: 12 } } }, scales: {
+    x: { ticks: { color: '#64748b', maxTicksLimit: 8 }, grid: { color: '#1e293b' } },
+    y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+  }}
+});
+
+const endpointChart = new Chart(document.getElementById('chart-endpoints'), {
+  type: 'bar',
+  data: { labels: [], datasets: [{ label: 'Requêtes', data: [], backgroundColor: '#38bdf8' }] },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: {
+    x: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } },
+    y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+  }}
+});
+
+function slide(chart, label, ...vals) {
+  if (chart.data.labels.length >= MAX_PTS) { chart.data.labels.shift(); chart.data.datasets.forEach(d => d.data.shift()); }
+  chart.data.labels.push(label);
+  chart.data.datasets.forEach((d, i) => d.data.push(vals[i] ?? 0));
+  chart.update('none');
+}
+
+function statusClass(code) {
+  if (code >= 500) return 'tag-5xx';
+  if (code >= 400) return 'tag-4xx';
+  return 'tag-200';
+}
+
+function setKpi(id, val) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = val;
+  el.classList.remove('loading');
+}
+
+async function fetchMLPredictions(rows) {
+  if (!rows || rows.length === 0) return;
+  const sample = rows.slice(-10);
+  const preds = [];
+  for (const row of sample) {
+    try {
+      const r = await fetch('/ml/infer/rest', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ endpoint: row.endpoint, status_code: row.status_code, response_time_ms: row.response_time_ms, success: row.success }) });
+      if (r.ok) { const d = await r.json(); preds.push({ ...d, endpoint: row.endpoint, ts: row.timestamp }); }
+    } catch (e) { /* skip */ }
+  }
+  mlPredictions = preds;
+  renderMLTable();
+}
+
+function renderMLTable() {
+  const tb = document.getElementById('ml-table');
+  if (mlPredictions.length === 0) { tb.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">Aucune donnée ML</td></tr>'; return; }
+  tb.innerHTML = mlPredictions.map(p => {
+    const isAnom = p.is_anomaly === 1;
+    const lowSucc = (p.success_probability ?? 1) < 0.5;
+    const anomBadge = isAnom ? '<span class="badge badge-anomaly">ANOMALIE</span>' : '<span class="badge badge-ok">Normal</span>';
+    const succBadge = p.success_probability != null ? (lowSucc ? `<span class="badge badge-warn">${(p.success_probability*100).toFixed(0)}%</span>` : `<span class="badge badge-ok">${(p.success_probability*100).toFixed(0)}%</span>`) : '—';
+    const lat = p.predicted_latency_ms != null ? p.predicted_latency_ms.toFixed(1) + ' ms' : '—';
+    const statusBadge = isAnom ? '<span class="badge badge-anomaly">⚠ Alerte</span>' : (lowSucc ? '<span class="badge badge-warn">⚠ Risque</span>' : '<span class="badge badge-ok">OK</span>');
+    return `<tr class="${isAnom ? 'anomaly-row' : ''}"><td>${p.endpoint || '—'}</td><td>${anomBadge}</td><td>${lat}</td><td>${succBadge}</td><td>${statusBadge}</td></tr>`;
+  }).join('');
+}
+
+async function refresh() {
+  try {
+    const r = await fetch('/metrics/realtime');
+    if (!r.ok) return;
+    const data = await r.json();
+    const s = data.summary || {};
+
+    setKpi('kpi-total', s.total_requests ?? 0);
+    setKpi('kpi-error', (s.error_rate ?? 0) + '%');
+    setKpi('kpi-avg', (s.avg_response_time_ms ?? 0) + ' ms');
+    setKpi('kpi-p95', (s.p95_response_time_ms ?? 0) + ' ms');
+    setKpi('kpi-success', (s.success_rate ?? 0) + '%');
+
+    const now = new Date().toLocaleTimeString();
+    slide(latencyChart, now, s.avg_response_time_ms ?? 0, s.p95_response_time_ms ?? 0);
+
+    const ep = s.endpoints || {};
+    endpointChart.data.labels = Object.keys(ep);
+    endpointChart.data.datasets[0].data = Object.values(ep);
+    endpointChart.update('none');
+
+    // Endpoint breakdown table
+    const epTb = document.getElementById('endpoint-table');
+    const reqs = data.recent_requests || [];
+
+    // Compute per-endpoint stats
+    const stats = {};
+    reqs.forEach(req => {
+      const e = req.endpoint || 'unknown';
+      if (!stats[e]) stats[e] = { count: 0, latencies: [], errors: 0 };
+      stats[e].count++;
+      stats[e].latencies.push(req.response_time_ms || 0);
+      if (!req.success) stats[e].errors++;
+    });
+
+    const epRows = Object.entries(stats).map(([e, st]) => {
+      const avg = st.latencies.length ? (st.latencies.reduce((a, b) => a + b, 0) / st.latencies.length).toFixed(1) : '0';
+      const errRate = ((st.errors / st.count) * 100).toFixed(1);
+      const successRate = (100 - parseFloat(errRate)).toFixed(1);
+      return `<tr><td>${e}</td><td>${st.count}</td><td>${avg} ms</td><td>${errRate}%</td><td>${successRate}%</td></tr>`;
+    }).join('');
+    epTb.innerHTML = epRows || '<tr><td colspan="5" style="color:var(--muted)">Aucune donnée</td></tr>';
+
+    // Recent requests table
+    const reqTb = document.getElementById('req-table');
+    reqTb.innerHTML = [...reqs].reverse().slice(0, 50).map(req => {
+      const sc = req.status_code || 0;
+      return `<tr><td>${req.timestamp ? new Date(req.timestamp).toLocaleTimeString() : '—'}</td><td>${req.endpoint || '—'}</td><td>${req.request_type || 'GET'}</td><td class="${statusClass(sc)}">${sc}</td><td>${req.response_time_ms || 0} ms</td></tr>`;
+    }).join('') || '<tr><td colspan="5" style="color:var(--muted)">Aucune donnée</td></tr>';
+
+    document.getElementById('last-updated').textContent = new Date().toLocaleTimeString();
+
+    // Run ML predictions on recent rows (throttled)
+    if (reqs.length > 0) fetchMLPredictions(reqs.slice(-5));
+
+  } catch (e) { console.warn('REST refresh error', e); }
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
